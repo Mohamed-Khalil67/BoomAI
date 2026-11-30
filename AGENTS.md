@@ -9,18 +9,20 @@ Each pack is self-contained: an `AGENTS.md` block copied into the project's `AGE
 |---|---|---|---|---|
 | frontend (Angular) | [packs/frontend/AGENTS.md](packs/frontend/AGENTS.md) | [packs/frontend/skills/AGENTS.md](packs/frontend/skills/AGENTS.md) | [angular](packs/frontend/docs/agents/angular.md), [accessibility](packs/frontend/docs/agents/accessibility.md) | [vendor.json](packs/frontend/vendor.json), [mcp.json](packs/frontend/mcp.json) |
 | backend (NestJS) | [packs/backend/AGENTS.md](packs/backend/AGENTS.md) | [packs/backend/skills/AGENTS.md](packs/backend/skills/AGENTS.md) | [nestjs](packs/backend/docs/agents/nestjs.md) | [vendor.json](packs/backend/vendor.json), [mcp.json](packs/backend/mcp.json) |
+| engineering (any stack) | [packs/engineering/AGENTS.md](packs/engineering/AGENTS.md) | [packs/engineering/skills/AGENTS.md](packs/engineering/skills/AGENTS.md) | none | [vendor.json](packs/engineering/vendor.json) |
 | common (always installed) | none | none | [delivery](packs/common/docs/agents/delivery.md), [typescript](packs/common/docs/agents/typescript.md) | none |
 
 ## Skills, by pack and category
 Every skill is `packs/<pack>/skills/<category>/<name>/SKILL.md`. Each category folder has an `AGENTS.md` index.
 
 - Frontend
-  - Angular ([index](packs/frontend/skills/angular/AGENTS.md)): [angular-developer](packs/frontend/skills/angular/angular-developer/SKILL.md), [angular-new-app](packs/frontend/skills/angular/angular-new-app/SKILL.md), [angular-patterns](packs/frontend/skills/angular/angular-patterns/SKILL.md)
-  - TypeScript ([index](packs/frontend/skills/typescript/AGENTS.md)): [typescript-safety](packs/frontend/skills/typescript/typescript-safety/SKILL.md)
-  - Styling ([index](packs/frontend/skills/styling/AGENTS.md)): [css-styling](packs/frontend/skills/styling/css-styling/SKILL.md)
-  - Motion ([index](packs/frontend/skills/motion/AGENTS.md)): [web-animations](packs/frontend/skills/motion/web-animations/SKILL.md), [advanced-animations](packs/frontend/skills/motion/advanced-animations/SKILL.md)
+  - Angular ([index](packs/frontend/skills/angular/AGENTS.md)): [angular-developer](packs/frontend/skills/angular/angular-developer/SKILL.md), [angular-new-app](packs/frontend/skills/angular/angular-new-app/SKILL.md), [angular-patterns](packs/frontend/skills/angular/angular-patterns/SKILL.md), [angular-signals](packs/frontend/skills/angular/angular-signals/SKILL.md), [angular-zoneless-control-flow](packs/frontend/skills/angular/angular-zoneless-control-flow/SKILL.md), [angular-rxjs](packs/frontend/skills/angular/angular-rxjs/SKILL.md), [angular-ssr-hydration](packs/frontend/skills/angular/angular-ssr-hydration/SKILL.md), [angular-testing](packs/frontend/skills/angular/angular-testing/SKILL.md), [angular-animations](packs/frontend/skills/angular/angular-animations/SKILL.md)
+  - TypeScript ([index](packs/frontend/skills/typescript/AGENTS.md)): [typescript-safety](packs/frontend/skills/typescript/typescript-safety/SKILL.md), [typescript-strict](packs/frontend/skills/typescript/typescript-strict/SKILL.md)
+  - Styling ([index](packs/frontend/skills/styling/AGENTS.md)): [css-styling](packs/frontend/skills/styling/css-styling/SKILL.md), [modern-css](packs/frontend/skills/styling/modern-css/SKILL.md)
+  - Motion ([index](packs/frontend/skills/motion/AGENTS.md)): [web-animations](packs/frontend/skills/motion/web-animations/SKILL.md), [advanced-animations](packs/frontend/skills/motion/advanced-animations/SKILL.md), [css-animations](packs/frontend/skills/motion/css-animations/SKILL.md), [view-transitions-scroll-driven](packs/frontend/skills/motion/view-transitions-scroll-driven/SKILL.md), [web-animations-gsap-motion](packs/frontend/skills/motion/web-animations-gsap-motion/SKILL.md)
   - Design to code ([index](packs/frontend/skills/design-to-code/AGENTS.md)): [replicate-website](packs/frontend/skills/design-to-code/replicate-website/SKILL.md)
-  - Quality ([index](packs/frontend/skills/quality/AGENTS.md)): [accessibility-review](packs/frontend/skills/quality/accessibility-review/SKILL.md), [performance-audit](packs/frontend/skills/quality/performance-audit/SKILL.md)
+  - Quality ([index](packs/frontend/skills/quality/AGENTS.md)): [accessibility-review](packs/frontend/skills/quality/accessibility-review/SKILL.md), [performance-audit](packs/frontend/skills/quality/performance-audit/SKILL.md), [semantic-html-a11y](packs/frontend/skills/quality/semantic-html-a11y/SKILL.md), [core-web-vitals](packs/frontend/skills/quality/core-web-vitals/SKILL.md)
+  - Design systems ([index](packs/frontend/skills/design-systems/AGENTS.md)): [design-systems](packs/frontend/skills/design-systems/design-systems/SKILL.md)
   - Habits ([index](packs/frontend/skills/habits/AGENTS.md)): [my-coding-habits](packs/frontend/skills/habits/my-coding-habits/SKILL.md)
 - Backend
   - NestJS ([index](packs/backend/skills/nestjs/AGENTS.md)): [nestjs-core](packs/backend/skills/nestjs/nestjs-core/SKILL.md), [nestjs-best-practices](packs/backend/skills/nestjs/nestjs-best-practices/SKILL.md)
@@ -28,6 +30,9 @@ Every skill is `packs/<pack>/skills/<category>/<name>/SKILL.md`. Each category f
   - Database ([index](packs/backend/skills/database/AGENTS.md)): [postgresql-table-design](packs/backend/skills/database/postgresql-table-design/SKILL.md), [supabase-postgres-best-practices](packs/backend/skills/database/supabase-postgres-best-practices/SKILL.md)
   - Security ([index](packs/backend/skills/security/AGENTS.md)): [auth-jwt](packs/backend/skills/security/auth-jwt/SKILL.md), [security-review](packs/backend/skills/security/security-review/SKILL.md)
   - Testing ([index](packs/backend/skills/testing/AGENTS.md)): [nest-testing](packs/backend/skills/testing/nest-testing/SKILL.md)
+- Engineering
+  - Review ([index](packs/engineering/skills/review/AGENTS.md)): [code-review-and-quality](packs/engineering/skills/review/code-review-and-quality/SKILL.md), [code-simplification](packs/engineering/skills/review/code-simplification/SKILL.md)
+  - Process ([index](packs/engineering/skills/process/AGENTS.md)): [verification-before-completion](packs/engineering/skills/process/verification-before-completion/SKILL.md)
 
 ## Installer and checker
 [scripts/install.mjs](scripts/install.mjs) (the package `bin`) finds packs and skills by scanning folders, so a new skill or category needs no code change. [scripts/check.mjs](scripts/check.mjs) verifies every skill is well-formed and linked from all four indexes.

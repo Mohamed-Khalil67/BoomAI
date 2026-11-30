@@ -1,0 +1,36 @@
+{
+  "_comment": "Third-party skills copied into this pack, pinned to a reviewed commit. To update one: read the upstream diff since the pinned commit, copy the folder again, re-apply the local changes listed here, then bump the commit.",
+  "skills": [
+    {
+      "name": "code-review-and-quality",
+      "into": "skills/review/code-review-and-quality",
+      "repo": "https://github.com/addyosmani/agent-skills",
+      "path": "skills/code-review-and-quality",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "licence": "MIT",
+      "localChanges": [
+        "LICENSE copied from the repo root",
+        "references/shared (security and performance checklists) not copied",
+        "removed pointers to skills not in this pack (security-and-hardening, performance-optimization, constraint-driven-development) and the See Also section"
+      ]
+    },
+    {
+      "name": "code-simplification",
+      "into": "skills/review/code-simplification",
+      "repo": "https://github.com/addyosmani/agent-skills",
+      "path": "skills/code-simplification",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "licence": "MIT",
+      "localChanges": ["LICENSE copied from the repo root"]
+    },
+    {
+      "name": "verification-before-completion",
+      "into": "skills/process/verification-before-completion",
+      "repo": "https://github.com/obra/superpowers",
+      "path": "skills/verification-before-completion",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "licence": "MIT",
+      "localChanges": ["LICENSE copied from the repo root"]
+    }
+  ]
+}

@@ -61,15 +61,25 @@ your-project/
 
 | Category | Skills |
 |---|---|
-| Angular | `angular-developer` and `angular-new-app` (official, from the Angular team), `angular-patterns` |
-| TypeScript | `typescript-safety` |
-| Styling | `css-styling` |
-| Motion | `web-animations`, `advanced-animations` |
+| Angular | `angular-developer` and `angular-new-app` (official, from the Angular team), `angular-patterns`, `angular-signals`, `angular-zoneless-control-flow`, `angular-rxjs`, `angular-ssr-hydration`, `angular-testing`, `angular-animations` |
+| TypeScript | `typescript-safety`, `typescript-strict` |
+| Styling | `css-styling`, `modern-css` |
+| Motion | `web-animations`, `advanced-animations`, `css-animations`, `view-transitions-scroll-driven`, `web-animations-gsap-motion` |
+| Design systems | `design-systems` |
 | Design to code | `replicate-website` |
-| Quality | `accessibility-review` (WCAG AA), `performance-audit` (bundle, Core Web Vitals); both read-only reviews |
+| Quality | `accessibility-review` (WCAG AA), `performance-audit` (bundle, Core Web Vitals); both read-only reviews. Also `semantic-html-a11y` and `core-web-vitals` (how to build it right) |
 | Habits | `my-coding-habits` |
 
 MCP (`--mcp`): Figma, Chrome DevTools, Context7, and the Angular CLI server in Angular projects.
+
+### engineering (any stack)
+
+Stack-independent skills for reviewing and simplifying code and for finishing work honestly. Install it on its own or with `all`.
+
+| Category | Skills |
+|---|---|
+| Review | `code-review-and-quality`, `code-simplification` (from addyosmani/agent-skills, MIT) |
+| Process | `verification-before-completion` (from obra/superpowers, MIT) |
 
 ### backend (NestJS)
 

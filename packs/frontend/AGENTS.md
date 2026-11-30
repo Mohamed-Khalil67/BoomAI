@@ -14,7 +14,7 @@ House rules for Angular frontend work. This block stays small on purpose: it is 
 
 ## Conventions (read the one that matches the task)
 - Angular components, services, templates, forms: [docs/agents/angular.md](docs/agents/angular.md)
-- TypeScript: [docs/agents/typescript.md](docs/agents/typescript.md)
+- TypeScript: [docs/agents/typescript.md](docs/agents/typescript.md), [typescript-strict](skills/typescript/typescript-strict/SKILL.md)
 - Accessibility: [docs/agents/accessibility.md](docs/agents/accessibility.md)
 - Finishing a task, commits, PRs: [docs/agents/delivery.md](docs/agents/delivery.md)
 
@@ -24,12 +24,13 @@ Each link below opens a skill's `SKILL.md`.
 - Manual: when the user names a skill ("use css-styling", `/css-styling`), open that `SKILL.md` and follow it.
 - A skill without a link is not installed here; use it by name if your tool lists it.
 
-- Angular: [angular-developer](skills/angular/angular-developer/SKILL.md) and [angular-new-app](skills/angular/angular-new-app/SKILL.md) (official, Angular team), [angular-patterns](skills/angular/angular-patterns/SKILL.md)
+- Angular: [angular-developer](skills/angular/angular-developer/SKILL.md) and [angular-new-app](skills/angular/angular-new-app/SKILL.md) (official, Angular team), [angular-patterns](skills/angular/angular-patterns/SKILL.md), [angular-signals](skills/angular/angular-signals/SKILL.md), [angular-zoneless-control-flow](skills/angular/angular-zoneless-control-flow/SKILL.md), [angular-rxjs](skills/angular/angular-rxjs/SKILL.md), [angular-ssr-hydration](skills/angular/angular-ssr-hydration/SKILL.md), [angular-testing](skills/angular/angular-testing/SKILL.md), [angular-animations](skills/angular/angular-animations/SKILL.md)
 - TypeScript: [typescript-safety](skills/typescript/typescript-safety/SKILL.md)
-- Styling: [css-styling](skills/styling/css-styling/SKILL.md)
-- Motion: [web-animations](skills/motion/web-animations/SKILL.md), [advanced-animations](skills/motion/advanced-animations/SKILL.md)
+- Styling: [css-styling](skills/styling/css-styling/SKILL.md), [modern-css](skills/styling/modern-css/SKILL.md)
+- Motion: [web-animations](skills/motion/web-animations/SKILL.md), [advanced-animations](skills/motion/advanced-animations/SKILL.md), [css-animations](skills/motion/css-animations/SKILL.md), [view-transitions-scroll-driven](skills/motion/view-transitions-scroll-driven/SKILL.md), [web-animations-gsap-motion](skills/motion/web-animations-gsap-motion/SKILL.md)
 - Design to code: [replicate-website](skills/design-to-code/replicate-website/SKILL.md)
-- Quality: [accessibility-review](skills/quality/accessibility-review/SKILL.md), [performance-audit](skills/quality/performance-audit/SKILL.md)
+- Quality: [accessibility-review](skills/quality/accessibility-review/SKILL.md), [performance-audit](skills/quality/performance-audit/SKILL.md), [semantic-html-a11y](skills/quality/semantic-html-a11y/SKILL.md), [core-web-vitals](skills/quality/core-web-vitals/SKILL.md)
+- Design systems: [design-systems](skills/design-systems/design-systems/SKILL.md)
 - Habits: [my-coding-habits](skills/habits/my-coding-habits/SKILL.md)
 
 ## Always
