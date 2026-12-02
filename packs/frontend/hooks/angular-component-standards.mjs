@@ -17,5 +17,5 @@ if (event === 'PreToolUse') {
   hit = /\bcomponents?\b/i.test(String(input.prompt ?? ''));
 }
 if (!hit) process.exit(0);
-const text = 'Angular component work detected. Before you write or change anything, load the angular-component-standards skill (Skill tool, or read .claude/skills/angular-component-standards/SKILL.md) and follow it: one folder per component with .ts/.html/.scss, templateUrl + styleUrl, no inline template or styles, then run the ng build check after structural changes.';
+const text = 'Angular component work detected. Before you write or change anything, load the angular-component-standards skill (Skill tool, or read .claude/skills/angular-component-standards/SKILL.md) and follow it: one folder per component with .ts/.html/.scss, templateUrl + styleUrl, no inline template or styles, non-component code goes in kind folders (stores/, services/, api/, guards/, models/, dtos/, ...) with CLI-style suffixes and never data-access/; then run the ng build check after structural changes.';
 console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: event, additionalContext: text } }));

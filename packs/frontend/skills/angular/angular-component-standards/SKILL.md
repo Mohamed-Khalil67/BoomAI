@@ -16,17 +16,26 @@ These rules are mandatory for every Angular component task, however small. Apply
 - Only exception: a component with no styles of its own has no scss file. Never keep an empty scss.
 - Put `<name>.component.spec.ts` beside them when tests are written.
 - If a component has both `styleUrl` and `styleUrls`, merge them into one `styleUrls` array.
-- Never put services, models, guards or DTOs inside a component folder.
+- Never put services, stores, models, guards, DTOs, directives or pipes inside a component folder.
 
 ## 2. Generate and name
 - Prefer the CLI: `ng g c <feature-path>/<name>` (the project is set to scss). Check the generated files match section 1 before writing logic; fix them if not.
 - kebab-case folders, files and selectors; selector prefix `app-`; class name PascalCase ending in `Component`.
 - Keep the suffix convention already used nearby (`-page`, `-dialog`, `-card`).
 
-## 3. Organise by feature, not by code type
-- Group closely related files in the feature folder; one concept per file; tests next to the code; hyphenated file names matching the class; no `utils.ts`, `helpers.ts`, `common.ts`.
-- Single-file concepts get NO component folder: services and stores in `data-access/`, models and types in `domain/`, guards in `guards/`, DTOs in `wire/`.
+## 3. Organise by feature, with one folder per kind
+- Group closely related files in the feature folder; one concept per file; tests next to the code; hyphenated names matching the class; no `utils.ts`, `helpers.ts`, `common.ts`.
+- Each feature groups non-component code by kind, in folders created only when needed, with CLI-style suffixes:
+  - `stores/*.store.ts`, `services/*.service.ts`, `api/*.api.ts` (HTTP clients)
+  - `guards/*.guard.ts`, `resolvers/*.resolver.ts`, `interceptors/*.interceptor.ts`
+  - `directives/*.directive.ts`, `pipes/*.pipe.ts`
+  - `models/*.model.ts` (types, constants, small pure helpers; replaces `domain/`)
+  - `dtos/*.dto.ts` (wire shapes; replaces `wire/` and `data-access/`)
+  - `utils/*.util.ts`, `constants/*.constants.ts`
+- Single-file concepts stay flat inside their kind folder: no per-file folders. Only components get their own folder.
+- NEVER use a catch-all `data-access/` folder, and no loose store or service files in a feature root.
 - Shared stylesheets live in a `styles/` folder next to the components that use them and are referenced through `styleUrls`.
+- After moving files, rebuild with `ng build` to catch broken relative imports.
 - Follow https://angular.dev/style-guide unless this skill says otherwise.
 
 ## 4. Modern Angular (19+)
@@ -57,7 +66,7 @@ These rules are mandatory for every Angular component task, however small. Apply
 ## 7. Before you finish (run every item)
 - [ ] Own folder; three matching files; `templateUrl` + `styleUrl(s)`; no inline template or styles; no empty scss.
 - [ ] Names, selector prefix, class name and suffix are correct.
-- [ ] Feature-based placement; single-file concepts in `data-access/`, `domain/`, `guards/`, `wire/`.
+- [ ] Feature-based placement; non-component code in its kind folder (`stores/`, `services/`, `api/`, `guards/`, `resolvers/`, `interceptors/`, `directives/`, `pipes/`, `models/`, `dtos/`, `utils/`, `constants/`) with the right suffix; no `data-access/`; nothing loose in the feature root.
 - [ ] Section 4 rules hold: no `standalone: true`, `*ngIf`, `ngClass`, `CommonModule`, `@HostBinding`, constructor injection or `any`.
 - [ ] Accessibility checked.
 - [ ] After ANY structural change (new, moved, renamed or split component), build: `npx ng build --configuration development --output-path <scratch-dir>`; fix what it reports and rebuild.
