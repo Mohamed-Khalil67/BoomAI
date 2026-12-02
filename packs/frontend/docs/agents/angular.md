@@ -10,7 +10,7 @@ Only use an API the project's Angular version supports. If a rule needs a newer 
 - Host bindings go in the `host` object, never `@HostBinding` / `@HostListener`.
 - No `ngClass` or `ngStyle`; use `class` and `style` bindings.
 - Do not import `CommonModule`; import only the directives and pipes the template uses.
-- Small, single-responsibility components. Inline templates for small ones; external templates and styles use paths relative to the component file.
+- Small, single-responsibility components. One folder per component with external `.ts`, `.html` and `.scss` (no inline template or styles), paths relative to the component file; see the angular-component-standards skill.
 - `NgOptimizedImage` for static images (not for inline base64).
 
 ## State and services

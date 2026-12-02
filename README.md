@@ -61,7 +61,7 @@ your-project/
 
 | Category | Skills |
 |---|---|
-| Angular | `angular-developer` and `angular-new-app` (official, from the Angular team), `angular-patterns`, `angular-signals`, `angular-zoneless-control-flow`, `angular-rxjs`, `angular-ssr-hydration`, `angular-testing`, `angular-animations` |
+| Angular | `angular-developer` and `angular-new-app` (official, from the Angular team), `angular-patterns`, `angular-component-standards`, `angular-signals`, `angular-zoneless-control-flow`, `angular-rxjs`, `angular-ssr-hydration`, `angular-testing`, `angular-animations` |
 | TypeScript | `typescript-safety`, `typescript-strict` |
 | Styling | `css-styling`, `modern-css` |
 | Motion | `web-animations`, `advanced-animations`, `css-animations`, `view-transitions-scroll-driven`, `web-animations-gsap-motion` |

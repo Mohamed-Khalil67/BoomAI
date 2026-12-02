@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // BoomAI: copy a skill pack (frontend, backend or all) into a project.
 // Usage: npx -y github:Mohamed-Khalil67/BoomAI [frontend|backend|all] [projectDir]   (no pack: interactive)
-//          [--skills=both|agents|claude|none] [--mcp] [--mcp-skip=a,b] [--gemini] [--claude=symlink|import|skip] [--dry-run] [--list]
+//          [--skills=both|agents|claude|none] [--hooks=settings|local|skip] [--mcp] [--mcp-skip=a,b] [--gemini] [--claude=symlink|import|skip] [--dry-run] [--list]
 // Safe to re-run: it updates what it installed and never overwrites or removes your own files.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,6 +21,7 @@ const USAGE = `Usage: npx -y github:Mohamed-Khalil67/BoomAI [${[...PACKS, 'all']
   --mcp                             add the pack's MCP servers to .mcp.json
   --mcp-skip=figma,...              leave some servers out
   --gemini                          also create GEMINI.md
+  --hooks=settings|local|skip       where the Claude Code hook goes (default settings = .claude/settings.json)
   --claude=symlink|import|skip      how CLAUDE.md points at AGENTS.md (default symlink)
   --dry-run                         show what would change, write nothing
   --ask                             ask the questions even when a pack is given
@@ -233,6 +234,32 @@ if (SKILL_DIRS.includes('.claude/skills')) {
     const d = path.join(PACKS_DIR, pack, 'agents');
     return fs.existsSync(d) ? fs.readdirSync(d).filter((f) => f.endsWith('.md')).map((f) => ({ name: f, file: path.join(d, f) })) : [];
   }, 'Agents');
+}
+
+// 3b. Claude Code hook (frontend pack): a PreToolUse + UserPromptSubmit reminder to load angular-component-standards.
+//     Skills alone are not always loaded by the model; the hook injects the reminder whenever a *.component.* file is touched.
+//     Copied to .claude/hooks/ and merged into .claude/settings.json (or settings.local.json with --hooks=local). Re-runs keep one entry.
+const HOOK_NAME = 'boomai-angular-component-standards.mjs';
+const HOOKS_MODE = opt('hooks', 'settings');
+if (!['settings', 'local', 'skip'].includes(HOOKS_MODE)) fail('--hooks must be settings, local or skip');
+if (selected.includes('frontend') && SKILL_DIRS.includes('.claude/skills') && HOOKS_MODE !== 'skip') {
+  const hookSrc = path.join(PACKS_DIR, 'frontend', 'hooks', 'angular-component-standards.mjs');
+  const hookDest = path.join(target, '.claude', 'hooks', HOOK_NAME);
+  if (write(hookDest, fs.readFileSync(hookSrc, 'utf8'))) note(`${DRY ? 'will write' : 'wrote'} ${rel(hookDest)}`);
+  const settingsFile = path.join(target, '.claude', HOOKS_MODE === 'local' ? 'settings.local.json' : 'settings.json');
+  let raw = ''; try { raw = fs.readFileSync(settingsFile, 'utf8'); } catch {}
+  let settings = null;
+  try { settings = raw.trim() ? JSON.parse(raw) : {}; } catch { note(`skipped the hook: ${rel(settingsFile)} is not valid JSON`); }
+  if (settings) {
+    const command = `node "$CLAUDE_PROJECT_DIR/.claude/hooks/${HOOK_NAME}"`;
+    settings.hooks ??= {};
+    for (const [event, matcher] of [['PreToolUse', 'Write|Edit|MultiEdit|Bash'], ['UserPromptSubmit', null]]) {
+      const kept = (settings.hooks[event] ??= []).filter((g) => !JSON.stringify(g).includes(HOOK_NAME));
+      settings.hooks[event] = [...kept, { ...(matcher ? { matcher } : {}), hooks: [{ type: 'command', command }] }];
+    }
+    if (write(settingsFile, `${JSON.stringify(settings, null, 2)}\n`)) note(`${DRY ? 'will update' : 'updated'} hooks in ${rel(settingsFile)} (your other settings kept)`);
+    else note(`hooks in ${rel(settingsFile)} already up to date`);
+  }
 }
 
 // 4. --mcp: merge the packs' servers into .mcp.json, run with npx (cmd /c on Windows). Existing servers are kept.

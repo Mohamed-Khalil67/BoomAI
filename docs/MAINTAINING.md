@@ -7,7 +7,8 @@ Read by agents and people working on this repo. Not copied into projects.
 2. **Docs** (`packs/<pack>/docs/agents/*.md`, plus `packs/common/docs/agents/` for every pack): topic rules read on demand. Each starts with `<!-- ai-skills: managed file. ... -->`; the installer only overwrites files that start with that line.
 3. **Skills** (`packs/<pack>/skills/<category>/<name>/SKILL.md`): copied flattened to `<project>/.agents/skills/<name>/` and `.claude/skills/<name>/`. Skill names must be unique across all packs.
 4. **Agents** (optional `packs/<pack>/agents/*.md`, Claude Code format): copied to `.claude/agents/`. No pack uses them now; prefer a skill, which works in every tool.
-5. **MCP** (`packs/<pack>/mcp.json`): merged into `.mcp.json` with `--mcp`. `onlyWith` limits a server to projects that depend on a package.
+5. **Hooks** (`packs/frontend/hooks/*.mjs`): the frontend pack copies `angular-component-standards.mjs` to `.claude/hooks/` and merges PreToolUse + UserPromptSubmit entries into `.claude/settings.json` (`--hooks=local` for settings.local.json, `--hooks=skip` to opt out). It reminds the model to load the `angular-component-standards` skill, because skills are not always loaded on their own. Entries are matched by file name, so re-runs keep one.
+6. **MCP** (`packs/<pack>/mcp.json`): merged into `.mcp.json` with `--mcp`. `onlyWith` limits a server to projects that depend on a package.
 
 ## Adding a skill
 The full walkthrough with a template and the exact link format for each index is in the README, section "Adding a new skill". In short:
