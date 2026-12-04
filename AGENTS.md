@@ -10,6 +10,7 @@ Each pack is self-contained: an `AGENTS.md` block copied into the project's `AGE
 | frontend (Angular) | [packs/frontend/AGENTS.md](packs/frontend/AGENTS.md) | [packs/frontend/skills/AGENTS.md](packs/frontend/skills/AGENTS.md) | [angular](packs/frontend/docs/agents/angular.md), [accessibility](packs/frontend/docs/agents/accessibility.md) | [vendor.json](packs/frontend/vendor.json), [mcp.json](packs/frontend/mcp.json) |
 | backend (NestJS) | [packs/backend/AGENTS.md](packs/backend/AGENTS.md) | [packs/backend/skills/AGENTS.md](packs/backend/skills/AGENTS.md) | [nestjs](packs/backend/docs/agents/nestjs.md) | [vendor.json](packs/backend/vendor.json), [mcp.json](packs/backend/mcp.json) |
 | engineering (any stack) | [packs/engineering/AGENTS.md](packs/engineering/AGENTS.md) | [packs/engineering/skills/AGENTS.md](packs/engineering/skills/AGENTS.md) | none | [vendor.json](packs/engineering/vendor.json) |
+| shopify (Online Store 2.0) | [packs/shopify/AGENTS.md](packs/shopify/AGENTS.md) | [packs/shopify/skills/AGENTS.md](packs/shopify/skills/AGENTS.md) | [shopify](packs/shopify/docs/agents/shopify.md) | none |
 | common (always installed) | none | none | [delivery](packs/common/docs/agents/delivery.md), [typescript](packs/common/docs/agents/typescript.md) | none |
 
 ## Skills, by pack and category
@@ -30,6 +31,10 @@ Every skill is `packs/<pack>/skills/<category>/<name>/SKILL.md`. Each category f
   - Database ([index](packs/backend/skills/database/AGENTS.md)): [postgresql-table-design](packs/backend/skills/database/postgresql-table-design/SKILL.md), [supabase-postgres-best-practices](packs/backend/skills/database/supabase-postgres-best-practices/SKILL.md)
   - Security ([index](packs/backend/skills/security/AGENTS.md)): [auth-jwt](packs/backend/skills/security/auth-jwt/SKILL.md), [security-review](packs/backend/skills/security/security-review/SKILL.md)
   - Testing ([index](packs/backend/skills/testing/AGENTS.md)): [nest-testing](packs/backend/skills/testing/nest-testing/SKILL.md)
+- Shopify
+  - Theme ([index](packs/shopify/skills/theme/AGENTS.md)): [shopify-theme-architecture](packs/shopify/skills/theme/shopify-theme-architecture/SKILL.md), [shopify-liquid-patterns](packs/shopify/skills/theme/shopify-liquid-patterns/SKILL.md), [shopify-theme-deploy](packs/shopify/skills/theme/shopify-theme-deploy/SKILL.md)
+  - Storefront ([index](packs/shopify/skills/storefront/AGENTS.md)): [shopify-cart-and-checkout](packs/shopify/skills/storefront/shopify-cart-and-checkout/SKILL.md), [shopify-storefront-ux](packs/shopify/skills/storefront/shopify-storefront-ux/SKILL.md)
+  - Store data ([index](packs/shopify/skills/store-data/AGENTS.md)): [shopify-admin-graphql](packs/shopify/skills/store-data/shopify-admin-graphql/SKILL.md), [shopify-product-catalog](packs/shopify/skills/store-data/shopify-product-catalog/SKILL.md)
 - Engineering
   - Review ([index](packs/engineering/skills/review/AGENTS.md)): [code-review-and-quality](packs/engineering/skills/review/code-review-and-quality/SKILL.md), [code-simplification](packs/engineering/skills/review/code-simplification/SKILL.md)
   - Process ([index](packs/engineering/skills/process/AGENTS.md)): [verification-before-completion](packs/engineering/skills/process/verification-before-completion/SKILL.md)

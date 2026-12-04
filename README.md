@@ -1,6 +1,6 @@
 # BoomAI
 
-Agent skills, house rules and MCP servers for **frontend (Angular)** and **backend (NestJS)** work. One `npx` command copies the pack you choose into a project, where Claude Code, Codex, Cursor, Gemini CLI, Copilot and other tools pick it up.
+Agent skills, house rules and MCP servers for **frontend (Angular)**, **backend (NestJS)** and **Shopify** work. One `npx` command copies the pack you choose into a project, where Claude Code, Codex, Cursor, Gemini CLI, Copilot and other tools pick it up.
 
 ## Install
 
@@ -92,6 +92,18 @@ Stack-independent skills for reviewing and simplifying code and for finishing wo
 | Testing | `nest-testing` (TestingModule, supertest e2e, Testcontainers) |
 
 MCP (`--mcp`): Context7.
+
+### shopify (Online Store 2.0 themes and store data)
+
+| Category | Skills |
+|---|---|
+| Theme | `shopify-theme-architecture` (sections, snippets, blocks, JSON and alternate templates, schema design), `shopify-liquid-patterns` (render, responsive images, money, translations, limits, debugging), `shopify-theme-deploy` (CLI dev/pull/push with `--only`, protecting merchant edits, verifying live) |
+| Storefront | `shopify-cart-and-checkout` (Ajax Cart API, debounced steppers, Buy now that keeps the cart), `shopify-storefront-ux` (phone-first pages, hero, grids, buy box, a11y, Core Web Vitals, phone check) |
+| Store data | `shopify-admin-graphql` (`shopify store execute`, productSet, staged uploads, media, inventory idempotency, collections), `shopify-product-catalog` (variants per colour, photo mapping, naming, types, SEO, pricing, status) |
+
+```bash
+npx -y github:Mohamed-Khalil67/BoomAI shopify
+```
 
 Third-party skills (both packs) are copied at a reviewed commit and listed with their licence in [`packs/frontend/vendor.json`](packs/frontend/vendor.json) and [`packs/backend/vendor.json`](packs/backend/vendor.json). `security-review` is CC BY-SA 4.0; the others are MIT. Updating one means bumping the pinned commit in the repo; projects get it by re-running the installer.
 
