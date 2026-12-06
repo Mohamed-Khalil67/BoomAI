@@ -7,6 +7,9 @@ Stack-independent habits for reviewing, simplifying and finishing work. This blo
 2. This project's own rules (anything in this file outside the AI Skills blocks, and nested `AGENTS.md` files).
 3. This block and the skills it links.
 
+## Before you start
+- First read [docs/agents/preflight.md](docs/agents/preflight.md): check the skill's MCP and tooling are current, and note "needs update" instead of using anything outdated.
+
 ## Always
 - Prefer the simplest change that solves the request. No abstraction, option or layer until there is a second real use.
 - Never claim work is done, fixed or passing without running the command that proves it and reading its output.

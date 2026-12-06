@@ -11,7 +11,11 @@ Each pack is self-contained: an `AGENTS.md` block copied into the project's `AGE
 | backend (NestJS) | [packs/backend/AGENTS.md](packs/backend/AGENTS.md) | [packs/backend/skills/AGENTS.md](packs/backend/skills/AGENTS.md) | [nestjs](packs/backend/docs/agents/nestjs.md) | [vendor.json](packs/backend/vendor.json), [mcp.json](packs/backend/mcp.json) |
 | engineering (any stack) | [packs/engineering/AGENTS.md](packs/engineering/AGENTS.md) | [packs/engineering/skills/AGENTS.md](packs/engineering/skills/AGENTS.md) | none | [vendor.json](packs/engineering/vendor.json) |
 | shopify (Online Store 2.0) | [packs/shopify/AGENTS.md](packs/shopify/AGENTS.md) | [packs/shopify/skills/AGENTS.md](packs/shopify/skills/AGENTS.md) | [shopify](packs/shopify/docs/agents/shopify.md) | none |
-| common (always installed) | none | none | [delivery](packs/common/docs/agents/delivery.md), [typescript](packs/common/docs/agents/typescript.md) | none |
+| embedded (STM32 / C) | [packs/embedded/AGENTS.md](packs/embedded/AGENTS.md) | [packs/embedded/skills/AGENTS.md](packs/embedded/skills/AGENTS.md) | [embedded-c](packs/embedded/docs/agents/embedded-c.md) | [mcp.json](packs/embedded/mcp.json) |
+| common (always installed) | none | none | [preflight](packs/common/docs/agents/preflight.md), [delivery](packs/common/docs/agents/delivery.md), [typescript](packs/common/docs/agents/typescript.md) | none |
+
+## Rule that comes first
+Before using any skill, in every pack: [preflight](packs/common/docs/agents/preflight.md). Check the skill's MCP and tooling are current, look for other MCPs for that tech, and write "needs update" instead of silently using something outdated. Each pack's `skills/AGENTS.md` lists the tech it relies on.
 
 ## Skills, by pack and category
 Every skill is `packs/<pack>/skills/<category>/<name>/SKILL.md`. Each category folder has an `AGENTS.md` index.
@@ -38,6 +42,9 @@ Every skill is `packs/<pack>/skills/<category>/<name>/SKILL.md`. Each category f
 - Engineering
   - Review ([index](packs/engineering/skills/review/AGENTS.md)): [code-review-and-quality](packs/engineering/skills/review/code-review-and-quality/SKILL.md), [code-simplification](packs/engineering/skills/review/code-simplification/SKILL.md)
   - Process ([index](packs/engineering/skills/process/AGENTS.md)): [verification-before-completion](packs/engineering/skills/process/verification-before-completion/SKILL.md)
+- Embedded
+  - Firmware ([index](packs/embedded/skills/firmware/AGENTS.md)): [stm32-hal-registers](packs/embedded/skills/firmware/stm32-hal-registers/SKILL.md), [embedded-c-safety](packs/embedded/skills/firmware/embedded-c-safety/SKILL.md)
+  - Workflow ([index](packs/embedded/skills/workflow/AGENTS.md)): [stm32-build-flash-debug](packs/embedded/skills/workflow/stm32-build-flash-debug/SKILL.md)
 
 ## Installer and checker
 [scripts/install.mjs](scripts/install.mjs) (the package `bin`) finds packs and skills by scanning folders, so a new skill or category needs no code change. [scripts/check.mjs](scripts/check.mjs) verifies every skill is well-formed and linked from all four indexes.

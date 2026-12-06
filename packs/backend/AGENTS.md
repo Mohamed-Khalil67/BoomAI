@@ -8,6 +8,7 @@ House rules for NestJS and Node.js backend work. This block stays small on purpo
 3. This block and the docs it links to.
 
 ## Before you write code
+- First read [docs/agents/preflight.md](docs/agents/preflight.md): check the skill's MCP and tooling are current, and note "needs update" instead of using anything outdated.
 - Read `package.json` for the NestJS major (11 or 12), the module format (`"type": "module"` means ESM with `.js` import extensions), the ORM, the test runner (Vitest or Jest) and the real build, lint, test and migration commands. Read `nest-cli.json` for the project layout.
 - Do not claim a tool or a database is available unless you can see it. Never run a migration against a shared or production database.
 

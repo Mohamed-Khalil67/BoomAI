@@ -9,6 +9,7 @@ House rules for Angular frontend work. This block stays small on purpose: it is 
 4. Official Angular skills and the Angular CLI MCP, when installed.
 
 ## Before you write code
+- First read [docs/agents/preflight.md](docs/agents/preflight.md): check the skill's MCP and tooling are current, and note "needs update" instead of using anything outdated.
 - Angular components: before you create, move, generate or edit one, open [angular-component-standards](skills/angular/angular-component-standards/SKILL.md) and follow it. Components get their own folder (.ts/.html/.scss); other code goes flat in kind folders (stores/, services/, api/, guards/, models/, dtos/...), never data-access/. No exceptions, not even one-line edits.
 - Read `package.json` and `angular.json` for the Angular version, zone or zoneless, UI library, styling and the real build, lint, test and typecheck commands.
 - Do not claim a tool (Figma, Chrome DevTools, Context7, Angular CLI MCP) is connected unless you can see it.

@@ -1,6 +1,6 @@
 # BoomAI
 
-Agent skills, house rules and MCP servers for **frontend (Angular)**, **backend (NestJS)** and **Shopify** work. One `npx` command copies the pack you choose into a project, where Claude Code, Codex, Cursor, Gemini CLI, Copilot and other tools pick it up.
+Agent skills, house rules and MCP servers for **frontend (Angular)**, **backend (NestJS)**, **Shopify**, **embedded (STM32/C)** and stack-independent **engineering** work. One `npx` command copies the pack you choose into a project, where Claude Code, Codex, Cursor, Gemini CLI, Copilot and other tools pick it up.
 
 ## Install
 
@@ -12,7 +12,7 @@ npx -y github:Mohamed-Khalil67/BoomAI
 
 With no pack named, it asks four questions, each with a default you accept with Enter:
 
-1. **Which pack?** `frontend` (Angular), `backend` (NestJS) or `all`. The default is guessed from `package.json`: Angular gives `frontend`, NestJS gives `backend`, both give `all`.
+1. **Which pack?** `frontend` (Angular), `backend` (NestJS), `shopify`, `engineering`, `embedded` (STM32/C) or `all`. The default is guessed from `package.json`: Angular gives `frontend`, NestJS gives `backend`, both give `all`.
 2. **Which tools?** Any tool (`.agents/skills/` and `.claude/skills/`), Claude Code only, or other tools only.
 3. **MCP servers?** Add the pack's servers to `.mcp.json`.
 4. **GEMINI.md?** For Gemini CLI.
@@ -74,12 +74,25 @@ MCP (`--mcp`): Figma, Chrome DevTools, Context7, and the Angular CLI server in A
 
 ### engineering (any stack)
 
-Stack-independent skills for reviewing and simplifying code and for finishing work honestly. Install it on its own or with `all`.
+`packs/engineering` holds stack-independent skills used with any other pack: two review skills (`code-review-and-quality`, `code-simplification`) and one process skill (`verification-before-completion`, never claim done without running the proof). All three are vendored MIT skills pinned in its `vendor.json`. Install it on its own or with `all`.
 
 | Category | Skills |
 |---|---|
 | Review | `code-review-and-quality`, `code-simplification` (from addyosmani/agent-skills, MIT) |
 | Process | `verification-before-completion` (from obra/superpowers, MIT) |
+
+### embedded (STM32 / C)
+
+| Category | Skills |
+|---|---|
+| Firmware | `stm32-hal-registers` (HAL vs LL vs registers, CubeMX `USER CODE` regions, clocks, peripherals), `embedded-c-safety` (volatile, ISRs, shared data, no dynamic allocation, watchdog, faults) |
+| Workflow | `stm32-build-flash-debug` (arm-none-eabi-gcc, CMake/Make, ST-Link, OpenOCD, CubeProgrammer, gdb, UART/SWO logs) |
+
+MCP (`--mcp`): Context7.
+
+```bash
+npx -y github:Mohamed-Khalil67/BoomAI embedded --mcp
+```
 
 ### backend (NestJS)
 
@@ -106,6 +119,10 @@ npx -y github:Mohamed-Khalil67/BoomAI shopify
 ```
 
 Third-party skills (both packs) are copied at a reviewed commit and listed with their licence in [`packs/frontend/vendor.json`](packs/frontend/vendor.json) and [`packs/backend/vendor.json`](packs/backend/vendor.json). `security-review` is CC BY-SA 4.0; the others are MIT. Updating one means bumping the pinned commit in the repo; projects get it by re-running the installer.
+
+## Rule that comes first: preflight
+
+In every pack, before using a skill, the agent reads [`packs/common/docs/agents/preflight.md`](packs/common/docs/agents/preflight.md) (installed as `docs/agents/preflight.md`): check that the skill's MCP server and tooling are current, look for other MCPs for that tech, and write "needs update" instead of silently using something outdated. Each pack's `skills/AGENTS.md` ends with a short "Relies on" table (tech, MCP, whether its skills need an update). `node scripts/check.mjs` fails if a pack block does not link the rule.
 
 ## Using the skills: automatic or by name
 

@@ -8,6 +8,7 @@ House rules for Shopify Online Store 2.0 themes and store data work. This block 
 3. This block and the docs it links to.
 
 ## Before you write code
+- First read [docs/agents/preflight.md](docs/agents/preflight.md): check the skill's MCP and tooling are current, and note "needs update" instead of using anything outdated.
 - Find the store and theme: `shopify.theme.toml`, `.shopify/`, a `config/settings_schema.json` at the root, or ask. Note the live theme ID before any push (`shopify theme list`).
 - Read `layout/theme.liquid`, `config/settings_schema.json` and the section you will touch before changing it. Reuse existing snippets and CSS tokens.
 - Store data (products, media, stock, collections) changes go through the Admin API, not the theme. Read first, change second, verify on the storefront third.
