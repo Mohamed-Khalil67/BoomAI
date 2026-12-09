@@ -41,8 +41,9 @@ Every skill is `packs/<pack>/skills/<category>/<name>/SKILL.md`. Each category f
   - Store data ([index](packs/shopify/skills/store-data/AGENTS.md)): [shopify-admin-graphql](packs/shopify/skills/store-data/shopify-admin-graphql/SKILL.md), [shopify-product-catalog](packs/shopify/skills/store-data/shopify-product-catalog/SKILL.md)
 - Engineering
   - Review ([index](packs/engineering/skills/review/AGENTS.md)): [code-review-and-quality](packs/engineering/skills/review/code-review-and-quality/SKILL.md), [code-simplification](packs/engineering/skills/review/code-simplification/SKILL.md)
-  - Process ([index](packs/engineering/skills/process/AGENTS.md)): [verification-before-completion](packs/engineering/skills/process/verification-before-completion/SKILL.md)
-- Embedded
+  - Process ([index](packs/engineering/skills/process/AGENTS.md)): [verification-before-completion](packs/engineering/skills/process/verification-before-completion/SKILL.md), [api-first-workflow](packs/engineering/skills/process/api-first-workflow/SKILL.md)
+
+- Embedded
   - Firmware ([index](packs/embedded/skills/firmware/AGENTS.md)): [stm32-hal-registers](packs/embedded/skills/firmware/stm32-hal-registers/SKILL.md), [embedded-c-safety](packs/embedded/skills/firmware/embedded-c-safety/SKILL.md)
   - Workflow ([index](packs/embedded/skills/workflow/AGENTS.md)): [stm32-build-flash-debug](packs/embedded/skills/workflow/stm32-build-flash-debug/SKILL.md)
 
