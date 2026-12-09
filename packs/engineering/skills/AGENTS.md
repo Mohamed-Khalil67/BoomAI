@@ -4,7 +4,7 @@ Each category folder has an `AGENTS.md` listing its skills; every skill is `<cat
 
 | Category | Index | Skills |
 |---|---|---|
-| Process | [process/AGENTS.md](process/AGENTS.md) | [`verification-before-completion`](process/verification-before-completion/SKILL.md) |
+| Process | [process/AGENTS.md](process/AGENTS.md) | [`verification-before-completion`](process/verification-before-completion/SKILL.md), [`api-first-workflow`](process/api-first-workflow/SKILL.md) |
 | Review | [review/AGENTS.md](review/AGENTS.md) | [`code-review-and-quality`](review/code-review-and-quality/SKILL.md), [`code-simplification`](review/code-simplification/SKILL.md) |
 
 ## Relies on (check before use: [preflight](../../common/docs/agents/preflight.md))

@@ -74,12 +74,12 @@ MCP (`--mcp`): Figma, Chrome DevTools, Context7, and the Angular CLI server in A
 
 ### engineering (any stack)
 
-`packs/engineering` holds stack-independent skills used with any other pack: two review skills (`code-review-and-quality`, `code-simplification`) and one process skill (`verification-before-completion`, never claim done without running the proof). All three are vendored MIT skills pinned in its `vendor.json`. Install it on its own or with `all`.
+`packs/engineering` holds stack-independent skills used with any other pack: two review skills (`code-review-and-quality`, `code-simplification`) and two process skills (`verification-before-completion`, never claim done without running the proof; `api-first-workflow`, call the real API before building the UI). The review skills and `verification-before-completion` are vendored MIT skills pinned in its `vendor.json`; `api-first-workflow` is original. Install it on its own or with `all`.
 
 | Category | Skills |
 |---|---|
 | Review | `code-review-and-quality`, `code-simplification` (from addyosmani/agent-skills, MIT) |
-| Process | `verification-before-completion` (from obra/superpowers, MIT) |
+| Process | `verification-before-completion` (from obra/superpowers, MIT), `api-first-workflow` (call the real API from every actor, bug register, workflow tree) |
 
 ### embedded (STM32 / C)
 
