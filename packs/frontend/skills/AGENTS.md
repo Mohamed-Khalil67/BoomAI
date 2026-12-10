@@ -4,7 +4,7 @@ Each category folder has an `AGENTS.md` listing its skills; every skill is `<cat
 
 | Category | Index | Skills |
 |---|---|---|
-| Angular | [angular/AGENTS.md](angular/AGENTS.md) | [`angular-developer`](angular/angular-developer/SKILL.md), [`angular-new-app`](angular/angular-new-app/SKILL.md), [`angular-patterns`](angular/angular-patterns/SKILL.md), [`angular-component-standards`](angular/angular-component-standards/SKILL.md), [`angular-feature-architecture`](angular/angular-feature-architecture/SKILL.md) |
+| Angular | [angular/AGENTS.md](angular/AGENTS.md) | [`angular-developer`](angular/angular-developer/SKILL.md), [`angular-new-app`](angular/angular-new-app/SKILL.md), [`angular-patterns`](angular/angular-patterns/SKILL.md), [`ui-states`](angular/ui-states/SKILL.md), [`angular-component-standards`](angular/angular-component-standards/SKILL.md), [`angular-feature-architecture`](angular/angular-feature-architecture/SKILL.md) |
 | Design to code | [design-to-code/AGENTS.md](design-to-code/AGENTS.md) | [`replicate-website`](design-to-code/replicate-website/SKILL.md) |
 | Design systems | [design-systems/AGENTS.md](design-systems/AGENTS.md) | [`design-systems`](design-systems/design-systems/SKILL.md) |
 | Habits | [habits/AGENTS.md](habits/AGENTS.md) | [`my-coding-habits`](habits/my-coding-habits/SKILL.md) |
