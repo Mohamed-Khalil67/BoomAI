@@ -9,6 +9,8 @@ House rules for Angular frontend work. This block stays small on purpose: it is 
 4. Official Angular skills and the Angular CLI MCP, when installed.
 
 ## Before you write code
+- First read [docs/agents/preflight.md](docs/agents/preflight.md): check the skill's MCP and tooling are current, and note "needs update" instead of using anything outdated.
+- Angular components: before you create, move, generate or edit one, open [angular-component-standards](skills/angular/angular-component-standards/SKILL.md) and follow it. Components get their own folder (.ts/.html/.scss); other code goes flat in kind folders (stores/, services/, api/, guards/, models/, dtos/...), never data-access/. No exceptions, not even one-line edits.
 - Read `package.json` and `angular.json` for the Angular version, zone or zoneless, UI library, styling and the real build, lint, test and typecheck commands.
 - Do not claim a tool (Figma, Chrome DevTools, Context7, Angular CLI MCP) is connected unless you can see it.
 
@@ -24,7 +26,7 @@ Each link below opens a skill's `SKILL.md`.
 - Manual: when the user names a skill ("use css-styling", `/css-styling`), open that `SKILL.md` and follow it.
 - A skill without a link is not installed here; use it by name if your tool lists it.
 
-- Angular: [angular-developer](skills/angular/angular-developer/SKILL.md) and [angular-new-app](skills/angular/angular-new-app/SKILL.md) (official, Angular team), [angular-patterns](skills/angular/angular-patterns/SKILL.md), [angular-signals](skills/angular/angular-signals/SKILL.md), [angular-zoneless-control-flow](skills/angular/angular-zoneless-control-flow/SKILL.md), [angular-rxjs](skills/angular/angular-rxjs/SKILL.md), [angular-ssr-hydration](skills/angular/angular-ssr-hydration/SKILL.md), [angular-testing](skills/angular/angular-testing/SKILL.md), [angular-animations](skills/angular/angular-animations/SKILL.md)
+- Angular: [angular-developer](skills/angular/angular-developer/SKILL.md) and [angular-new-app](skills/angular/angular-new-app/SKILL.md) (official, Angular team), [angular-patterns](skills/angular/angular-patterns/SKILL.md), [angular-component-standards](skills/angular/angular-component-standards/SKILL.md), [angular-feature-architecture](skills/angular/angular-feature-architecture/SKILL.md), [angular-signals](skills/angular/angular-signals/SKILL.md), [angular-zoneless-control-flow](skills/angular/angular-zoneless-control-flow/SKILL.md), [angular-rxjs](skills/angular/angular-rxjs/SKILL.md), [angular-ssr-hydration](skills/angular/angular-ssr-hydration/SKILL.md), [angular-testing](skills/angular/angular-testing/SKILL.md), [angular-animations](skills/angular/angular-animations/SKILL.md)
 - TypeScript: [typescript-safety](skills/typescript/typescript-safety/SKILL.md)
 - Styling: [css-styling](skills/styling/css-styling/SKILL.md), [modern-css](skills/styling/modern-css/SKILL.md)
 - Motion: [web-animations](skills/motion/web-animations/SKILL.md), [advanced-animations](skills/motion/advanced-animations/SKILL.md), [css-animations](skills/motion/css-animations/SKILL.md), [view-transitions-scroll-driven](skills/motion/view-transitions-scroll-driven/SKILL.md), [web-animations-gsap-motion](skills/motion/web-animations-gsap-motion/SKILL.md)

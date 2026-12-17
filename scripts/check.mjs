@@ -38,6 +38,7 @@ for (const pack of packs) {
   const packDir = path.join(PACKS_DIR, pack);
   const block = linkedFrom(path.join(packDir, 'AGENTS.md'), path.join(PACKS_DIR, 'common'));
   const map = linkedFrom(path.join(packDir, 'skills', 'AGENTS.md'));
+  if (!block.all.some((l) => l.link === 'docs/agents/preflight.md')) bad(`packs/${pack}/AGENTS.md must link docs/agents/preflight.md (the first rule for every pack)`);
   const vendor = path.join(packDir, 'vendor.json');
   if (fs.existsSync(vendor)) {
     for (const v of JSON.parse(fs.readFileSync(vendor, 'utf8')).skills ?? []) {

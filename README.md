@@ -1,6 +1,6 @@
 # BoomAI
 
-Agent skills, house rules and MCP servers for **frontend (Angular)** and **backend (NestJS)** work. One `npx` command copies the pack you choose into a project, where Claude Code, Codex, Cursor, Gemini CLI, Copilot and other tools pick it up.
+Agent skills, house rules and MCP servers for **frontend (Angular)**, **backend (NestJS)**, **Shopify** and stack-independent **engineering** work. One `npx` command copies the pack you choose into a project, where Claude Code, Codex, Cursor, Gemini CLI, Copilot and other tools pick it up.
 
 ## Install
 
@@ -12,7 +12,7 @@ npx -y github:Mohamed-Khalil67/BoomAI
 
 With no pack named, it asks four questions, each with a default you accept with Enter:
 
-1. **Which pack?** `frontend` (Angular), `backend` (NestJS) or `all`. The default is guessed from `package.json`: Angular gives `frontend`, NestJS gives `backend`, both give `all`.
+1. **Which pack?** `frontend` (Angular), `backend` (NestJS), `shopify`, `engineering` or `all`. The default is guessed from `package.json`: Angular gives `frontend`, NestJS gives `backend`, both give `all`.
 2. **Which tools?** Any tool (`.agents/skills/` and `.claude/skills/`), Claude Code only, or other tools only.
 3. **MCP servers?** Add the pack's servers to `.mcp.json`.
 4. **GEMINI.md?** For Gemini CLI.
@@ -62,7 +62,7 @@ your-project/
 
 | Category | Skills |
 |---|---|
-| Angular | `angular-developer` and `angular-new-app` (official, from the Angular team), `angular-patterns`, `angular-signals`, `angular-zoneless-control-flow`, `angular-rxjs`, `angular-ssr-hydration`, `angular-testing`, `angular-animations` |
+| Angular | `angular-developer` and `angular-new-app` (official, from the Angular team), `angular-patterns`, `angular-component-standards`, `angular-feature-architecture`, `angular-signals`, `angular-zoneless-control-flow`, `angular-rxjs`, `angular-ssr-hydration`, `angular-testing`, `angular-animations` |
 | TypeScript | `typescript-safety`, `typescript-strict` |
 | Styling | `css-styling`, `modern-css` |
 | Motion | `web-animations`, `advanced-animations`, `css-animations`, `view-transitions-scroll-driven`, `web-animations-gsap-motion` |
@@ -75,13 +75,13 @@ MCP (`--mcp`): Figma, Chrome DevTools, Context7, and the Angular CLI server in A
 
 ### engineering (any stack)
 
-Stack-independent skills for reviewing and simplifying code and for finishing work honestly. Install it on its own or with `all`.
+`packs/engineering` holds stack-independent skills used with any other pack: two review skills (`code-review-and-quality`, `code-simplification`) and two process skills (`verification-before-completion`, never claim done without running the proof; `api-first-workflow`, call the real API before building the UI). The review skills and `verification-before-completion` are vendored MIT skills pinned in its `vendor.json`; `api-first-workflow` is original. Install it on its own or with `all`.
 
 | Category | Skills |
 |---|---|
 | Review | `code-review-and-quality`, `code-simplification` (from addyosmani/agent-skills, MIT) |
 | Context | `lean-ctx` (use the LeanCTX `ctx_*` tools; from yvgude/lean-ctx, Apache-2.0; the binary is installed separately) |
-| Process | `verification-before-completion` (from obra/superpowers, MIT) |
+| Process | `verification-before-completion` (from obra/superpowers, MIT), `api-first-workflow` (call the real API from every actor, bug register, workflow tree) |
 
 ### backend (NestJS)
 
@@ -95,7 +95,23 @@ Stack-independent skills for reviewing and simplifying code and for finishing wo
 
 MCP (`--mcp`): Context7.
 
+### shopify (Online Store 2.0 themes and store data)
+
+| Category | Skills |
+|---|---|
+| Theme | `shopify-theme-architecture` (sections, snippets, blocks, JSON and alternate templates, schema design), `shopify-liquid-patterns` (render, responsive images, money, translations, limits, debugging), `shopify-theme-deploy` (CLI dev/pull/push with `--only`, protecting merchant edits, verifying live) |
+| Storefront | `shopify-cart-and-checkout` (Ajax Cart API, debounced steppers, Buy now that keeps the cart), `shopify-storefront-ux` (phone-first pages, hero, grids, buy box, a11y, Core Web Vitals, phone check) |
+| Store data | `shopify-admin-graphql` (`shopify store execute`, productSet, staged uploads, media, inventory idempotency, collections), `shopify-product-catalog` (variants per colour, photo mapping, naming, types, SEO, pricing, status) |
+
+```bash
+npx -y github:Mohamed-Khalil67/BoomAI shopify
+```
+
 Third-party skills (both packs) are copied at a reviewed commit and listed with their licence in [`packs/frontend/vendor.json`](packs/frontend/vendor.json) and [`packs/backend/vendor.json`](packs/backend/vendor.json). `security-review` is CC BY-SA 4.0; the others are MIT. Updating one means bumping the pinned commit in the repo; projects get it by re-running the installer.
+
+## Rule that comes first: preflight
+
+In every pack, before using a skill, the agent reads [`packs/common/docs/agents/preflight.md`](packs/common/docs/agents/preflight.md) (installed as `docs/agents/preflight.md`): check that the skill's MCP server and tooling are current, look for other MCPs for that tech, and write "needs update" instead of silently using something outdated. Each pack's `skills/AGENTS.md` ends with a short "Relies on" table (tech, MCP, whether its skills need an update). `node scripts/check.mjs` fails if a pack block does not link the rule.
 
 ## Using the skills: automatic or by name
 
