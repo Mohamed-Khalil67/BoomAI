@@ -4,6 +4,7 @@
 //          [--skills=both|agents|claude|none] [--mcp] [--mcp-skip=a,b] [--gemini] [--claude=symlink|import|skip] [--dry-run] [--list]
 // Safe to re-run: it updates what it installed and never overwrites or removes your own files.
 import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,6 +23,7 @@ const USAGE = `Usage: npx -y github:Mohamed-Khalil67/BoomAI [${[...PACKS, 'all']
   --mcp-skip=figma,...              leave some servers out
   --gemini                          also create GEMINI.md
   --claude=symlink|import|skip      how CLAUDE.md points at AGENTS.md (default symlink)
+  --skip-required                   do not check for the required tools (BMAD, Graphify)
   --dry-run                         show what would change, write nothing
   --ask                             ask the questions even when a pack is given
   --list                            list the packs and their skills`;
@@ -279,7 +281,19 @@ function pointer(name, mode) {
 if (CLAUDE_MODE !== 'skip') pointer('CLAUDE.md', CLAUDE_MODE);
 if (GEMINI) pointer('GEMINI.md', CLAUDE_MODE === 'skip' ? 'symlink' : CLAUDE_MODE);
 
-// 6. Every relative link in AGENTS.md must resolve.
+// 6. Required tools (packs/common/required.json): BMAD and Graphify must exist in every project. Checked, never run
+//    for you; a missing one prints its install command and makes the exit code 1.
+const requiredMissing = [];
+if (!flag('skip-required')) {
+  const { tools = [] } = readJson(path.join(PACKS_DIR, 'common', 'required.json'));
+  for (const t of tools) {
+    const onPath = t.foundWhenCommand && (process.platform === 'win32' ? spawnSync('cmd', ['/c', t.foundWhenCommand, '--version'], { stdio: 'ignore' }) : spawnSync(t.foundWhenCommand, ['--version'], { stdio: 'ignore' })).status === 0;
+    const inProject = (t.foundWhenPath ?? []).some((p) => fs.existsSync(path.join(target, p)));
+    if (!onPath && !inProject) requiredMissing.push(t);
+  }
+}
+
+// 7. Every relative link in AGENTS.md must resolve.
 const missing = [...agents.matchAll(/\]\(([^)#\s]+)\)/g)].map((m) => m[1])
   .filter((l) => !/^[a-z]+:/i.test(l) && !fs.existsSync(path.join(target, l)))
   .filter((l) => !(DRY && (l.startsWith('docs/agents/') || SKILL_DIRS.some((d) => l.startsWith(`${d}/`)))));
@@ -289,4 +303,8 @@ for (const l of log) console.log(`  - ${l}`);
 console.log(missing.length ? `  ! broken links in AGENTS.md: ${missing.join(', ')}` : '  - all AGENTS.md links resolve');
 console.log('\nNext: review AGENTS.md, then commit AGENTS.md, CLAUDE.md, docs/agents/ and the skill folders (or git-ignore them).');
 if (log.some((l) => l.startsWith('.mcp.json: added'))) console.log('Claude Code asks you to approve the new .mcp.json servers at the next session start.');
-if (missing.length) process.exitCode = 1;
+if (requiredMissing.length) {
+  console.log('\nRequired tools missing (install them, then re-run, or pass --skip-required):');
+  for (const t of requiredMissing) console.log(`  - ${t.name} (${t.source}): ${t.install}`);
+}
+if (missing.length || requiredMissing.length) process.exitCode = 1;

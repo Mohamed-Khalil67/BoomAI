@@ -21,6 +21,9 @@ The full walkthrough with a template and the exact link format for each index is
 - Copy the folder at a specific commit, keep its LICENSE (or add a NOTICE.md when the licence is only stated in the frontmatter), and add an entry to `packs/<pack>/vendor.json` with repo, path, full commit SHA, licence and every local change.
 - To update: read the upstream diff since the pinned commit, copy again, re-apply the listed local changes, bump the commit.
 
+## Required tools
+`packs/common/required.json` lists tools every project must have (BMAD, Graphify). The installer only checks for them (`foundWhenPath` in the project, or `foundWhenCommand` on PATH) and prints `install` when one is missing; it never runs third-party installers. Adding one needs the owner's approval, like any third-party dependency.
+
 ## Adding a pack
 Create `packs/<name>/` with `AGENTS.md`, `skills/`, optionally `docs/agents/`, `agents/` and `mcp.json`. The installer lists it automatically (`--list`) and accepts it as a pack name. Add it to the README and the root `AGENTS.md`.
 

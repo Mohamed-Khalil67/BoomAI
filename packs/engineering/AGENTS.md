@@ -19,4 +19,5 @@ Each link below opens a skill's `SKILL.md`.
 - A skill without a link is not installed here; use it by name if your tool lists it.
 
 - Review: [code-review-and-quality](skills/review/code-review-and-quality/SKILL.md), [code-simplification](skills/review/code-simplification/SKILL.md)
+- Context: [lean-ctx](skills/context/lean-ctx/SKILL.md)
 - Process: [verification-before-completion](skills/process/verification-before-completion/SKILL.md)

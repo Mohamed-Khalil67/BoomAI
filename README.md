@@ -31,6 +31,7 @@ Installing a second pack later adds it next to the first.
 |---|---|
 | `frontend`, `backend`, `all` | The pack to install. Leave it out to be asked |
 | `--ask` | Ask the questions even when a pack is given |
+| `--skip-required` | Do not check for the required tools (BMAD, Graphify) |
 | `--mcp` | Add the pack's MCP servers to `.mcp.json` (servers you already have are kept) |
 | `--mcp-skip=figma,...` | Leave some servers out, for example when a Figma plugin already provides one |
 | `--skills=both` (default), `agents`, `claude`, `none` | Where the skills go: `.agents/skills/` (Codex, Cursor, Gemini CLI, Copilot, OpenCode), `.claude/skills/` (Claude Code), both, or nowhere |
@@ -79,6 +80,7 @@ Stack-independent skills for reviewing and simplifying code and for finishing wo
 | Category | Skills |
 |---|---|
 | Review | `code-review-and-quality`, `code-simplification` (from addyosmani/agent-skills, MIT) |
+| Context | `lean-ctx` (use the LeanCTX `ctx_*` tools; from yvgude/lean-ctx, Apache-2.0; the binary is installed separately) |
 | Process | `verification-before-completion` (from obra/superpowers, MIT) |
 
 ### backend (NestJS)
@@ -158,7 +160,8 @@ BoomAI/
 3. Copies `packs/common/docs/agents/` and the pack's `docs/agents/` into the project's `docs/agents/`. A file the user wrote is never overwritten; only files starting with `<!-- ai-skills: managed file.` are updated.
 4. Flattens the pack's skills into `.agents/skills/` and `.claude/skills/` and records them per pack in `.ai-skills.json`. Re-running replaces only what the lock lists, removes skills a pack dropped, and never touches other packs or the user's own skills.
 5. With `--mcp`, merges the pack's `mcp.json` into the project's `.mcp.json`, keeping servers the user already has.
-6. Points `CLAUDE.md` (and `GEMINI.md` with `--gemini`) at `AGENTS.md`, then checks every link in `AGENTS.md` resolves.
+6. Checks the required tools listed in `packs/common/required.json` (BMAD and Graphify). It never installs them: a missing one prints its install command and the run exits with code 1. `--skip-required` turns the check off.
+7. Points `CLAUDE.md` (and `GEMINI.md` with `--gemini`) at `AGENTS.md`, then checks every link in `AGENTS.md` resolves.
 
 ### Where does new work go?
 | You want to... | Do this |

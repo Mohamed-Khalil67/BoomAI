@@ -1,0 +1,17 @@
+{
+  "_comment": "Tools every project must have next to the skills. The installer checks for them and prints the command when one is missing; it never runs them itself. Skip with --skip-required.",
+  "tools": [
+    {
+      "name": "BMAD",
+      "source": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "foundWhenPath": ["_bmad", ".bmad-core"],
+      "install": "npx bmad-method install"
+    },
+    {
+      "name": "Graphify",
+      "source": "https://github.com/Graphify-Labs/graphify",
+      "foundWhenCommand": "graphify",
+      "install": "uv tool install graphifyy   (or: pipx install graphifyy), then: graphify install --project"
+    }
+  ]
+}

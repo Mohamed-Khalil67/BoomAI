@@ -32,6 +32,7 @@ Every skill is `packs/<pack>/skills/<category>/<name>/SKILL.md`. Each category f
   - Testing ([index](packs/backend/skills/testing/AGENTS.md)): [nest-testing](packs/backend/skills/testing/nest-testing/SKILL.md)
 - Engineering
   - Review ([index](packs/engineering/skills/review/AGENTS.md)): [code-review-and-quality](packs/engineering/skills/review/code-review-and-quality/SKILL.md), [code-simplification](packs/engineering/skills/review/code-simplification/SKILL.md)
+  - Context ([index](packs/engineering/skills/context/AGENTS.md)): [lean-ctx](packs/engineering/skills/context/lean-ctx/SKILL.md)
   - Process ([index](packs/engineering/skills/process/AGENTS.md)): [verification-before-completion](packs/engineering/skills/process/verification-before-completion/SKILL.md)
 
 ## Installer and checker
