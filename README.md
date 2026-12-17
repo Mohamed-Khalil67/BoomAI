@@ -146,21 +146,26 @@ BoomAI/
 ├── package.json            # npx entry: "bin" -> scripts/install.mjs
 ├── scripts/install.mjs     # the only code; finds packs and skills by scanning folders
 ├── docs/MAINTAINING.md     # step-by-step checklists (add skill / category / pack, vendor, release)
+├── scripts/check.mjs       # verifies every skill is well-formed and linked from all four indexes
 ├── evals/                  # manual test scenarios
 └── packs/
     ├── common/             # installed with EVERY pack; no skills, no pack-specific content
-    │   └── docs/agents/    #   delivery.md, typescript.md
+    │   ├── docs/agents/    #   preflight.md (rule that comes first), delivery.md, typescript.md
+    │   └── required.json   #   tools every project must have (BMAD, Graphify); checked, never run
     ├── frontend/           # Angular pack, self-contained
     │   ├── AGENTS.md       #   block copied into the project's AGENTS.md (<= ~40 lines)
     │   ├── docs/agents/    #   topic rules: angular.md, accessibility.md
     │   ├── skills/
     │   │   ├── AGENTS.md   #   map of this pack's categories
-    │   │   └── <category>/ #   angular, typescript, styling, motion, design-to-code, quality, habits
+    │   │   └── <category>/ #   angular, typescript, styling, motion, design-to-code, quality, design-systems, habits
     │   │       ├── AGENTS.md          # index of the skills in the category
     │   │       └── <skill>/SKILL.md   # one skill per folder (+ optional references/)
+    │   ├── hooks/          #   Claude Code hook copied to .claude/hooks/ and merged into .claude/settings.json
     │   ├── mcp.json        #   MCP servers added with --mcp (onlyWith limits by dependency)
     │   └── vendor.json     #   third-party skills: repo, path, pinned commit, licence, local changes
-    └── backend/            # NestJS pack, same shape: nestjs, api, database, security, testing
+    ├── backend/            # NestJS pack, same shape: nestjs, api, database, security, testing
+    ├── engineering/        # stack-independent pack (no docs, no mcp): review, context, process
+    └── shopify/            # Shopify pack (docs/agents/shopify.md, no mcp, no vendor.json)
 ```
 
 ### Rules that keep the packs separate
@@ -175,7 +180,7 @@ BoomAI/
 2. Writes one block per installed pack into the project's `AGENTS.md`, between `<!-- ai-skills:<pack>:start -->` and `<!-- ai-skills:<pack>:end -->`; the user's own text is kept.
 3. Copies `packs/common/docs/agents/` and the pack's `docs/agents/` into the project's `docs/agents/`. A file the user wrote is never overwritten; only files starting with `<!-- ai-skills: managed file.` are updated.
 4. Flattens the pack's skills into `.agents/skills/` and `.claude/skills/` and records them per pack in `.ai-skills.json`. Re-running replaces only what the lock lists, removes skills a pack dropped, and never touches other packs or the user's own skills.
-5. With `--mcp`, merges the pack's `mcp.json` into the project's `.mcp.json`, keeping servers the user already has.
+5. With `--mcp`, merges the pack's `mcp.json` into the project's `.mcp.json`, keeping servers the user already has. With the frontend pack, also copies its hook to `.claude/hooks/` and merges it into `.claude/settings.json` (`--hooks=local` or `--hooks=skip` to change that).
 6. Checks the required tools listed in `packs/common/required.json` (BMAD and Graphify). It never installs them: a missing one prints its install command and the run exits with code 1. `--skip-required` turns the check off.
 7. Points `CLAUDE.md` (and `GEMINI.md` with `--gemini`) at `AGENTS.md`, then checks every link in `AGENTS.md` resolves.
 
