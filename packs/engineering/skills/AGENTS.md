@@ -4,6 +4,7 @@ Each category folder has an `AGENTS.md` listing its skills; every skill is `<cat
 
 | Category | Index | Skills |
 |---|---|---|
+| Context | [context/AGENTS.md](context/AGENTS.md) | [`lean-ctx`](context/lean-ctx/SKILL.md) |
 | Process | [process/AGENTS.md](process/AGENTS.md) | [`verification-before-completion`](process/verification-before-completion/SKILL.md), [`api-first-workflow`](process/api-first-workflow/SKILL.md) |
 | Review | [review/AGENTS.md](review/AGENTS.md) | [`code-review-and-quality`](review/code-review-and-quality/SKILL.md), [`code-simplification`](review/code-simplification/SKILL.md) |
 | Tokens | [tokens/AGENTS.md](tokens/AGENTS.md) | [`caveman`](tokens/caveman/SKILL.md), [`ultracave`](tokens/ultracave/SKILL.md), [`megacave`](tokens/megacave/SKILL.md), [`ponytail`](tokens/ponytail/SKILL.md) |

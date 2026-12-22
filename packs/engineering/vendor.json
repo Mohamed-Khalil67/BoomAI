@@ -24,6 +24,19 @@
       "localChanges": ["LICENSE copied from the repo root"]
     },
     {
+      "name": "lean-ctx",
+      "into": "skills/context/lean-ctx",
+      "repo": "https://github.com/yvgude/lean-ctx",
+      "path": "skills/lean-ctx",
+      "commit": "6bc616005d0c701eba8c7ed968127eef6411538b",
+      "licence": "Apache-2.0",
+      "localChanges": [
+        "LICENSE copied from the repo root",
+        "scripts/install.sh not copied (a binary downloader; the user installs lean-ctx themselves)",
+        "Setup section rewritten: no curl-pipe-bash run by the agent, Windows install added"
+      ]
+    },
+    {
       "name": "verification-before-completion",
       "into": "skills/process/verification-before-completion",
       "repo": "https://github.com/obra/superpowers",

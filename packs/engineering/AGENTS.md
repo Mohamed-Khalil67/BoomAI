@@ -22,5 +22,6 @@ Each link below opens a skill's `SKILL.md`.
 - A skill without a link is not installed here; use it by name if your tool lists it.
 
 - Review: [code-review-and-quality](skills/review/code-review-and-quality/SKILL.md), [code-simplification](skills/review/code-simplification/SKILL.md)
+- Context: [lean-ctx](skills/context/lean-ctx/SKILL.md)
 - Process: [verification-before-completion](skills/process/verification-before-completion/SKILL.md), [api-first-workflow](skills/process/api-first-workflow/SKILL.md)
 - Tokens: [caveman](skills/tokens/caveman/SKILL.md), [ultracave](skills/tokens/ultracave/SKILL.md), [megacave](skills/tokens/megacave/SKILL.md), [ponytail](skills/tokens/ponytail/SKILL.md)
