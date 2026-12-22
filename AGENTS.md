@@ -42,6 +42,7 @@ Every skill is `packs/<pack>/skills/<category>/<name>/SKILL.md`. Each category f
 - Engineering
   - Review ([index](packs/engineering/skills/review/AGENTS.md)): [code-review-and-quality](packs/engineering/skills/review/code-review-and-quality/SKILL.md), [code-simplification](packs/engineering/skills/review/code-simplification/SKILL.md)
   - Process ([index](packs/engineering/skills/process/AGENTS.md)): [verification-before-completion](packs/engineering/skills/process/verification-before-completion/SKILL.md), [api-first-workflow](packs/engineering/skills/process/api-first-workflow/SKILL.md)
+  - Tokens ([index](packs/engineering/skills/tokens/AGENTS.md)): [caveman](packs/engineering/skills/tokens/caveman/SKILL.md), [ultracave](packs/engineering/skills/tokens/ultracave/SKILL.md), [megacave](packs/engineering/skills/tokens/megacave/SKILL.md), [ponytail](packs/engineering/skills/tokens/ponytail/SKILL.md)
 
 - Embedded
   - Firmware ([index](packs/embedded/skills/firmware/AGENTS.md)): [stm32-hal-registers](packs/embedded/skills/firmware/stm32-hal-registers/SKILL.md), [embedded-c-safety](packs/embedded/skills/firmware/embedded-c-safety/SKILL.md)

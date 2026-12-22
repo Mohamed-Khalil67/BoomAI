@@ -74,12 +74,19 @@ MCP (`--mcp`): Figma, Chrome DevTools, Context7, and the Angular CLI server in A
 
 ### engineering (any stack)
 
-`packs/engineering` holds stack-independent skills used with any other pack: two review skills (`code-review-and-quality`, `code-simplification`) and two process skills (`verification-before-completion`, never claim done without running the proof; `api-first-workflow`, call the real API before building the UI). The review skills and `verification-before-completion` are vendored MIT skills pinned in its `vendor.json`; `api-first-workflow` is original. Install it on its own or with `all`.
+`packs/engineering` holds stack-independent skills used with any other pack: two review skills (`code-review-and-quality`, `code-simplification`), two process skills (`verification-before-completion`, never claim done without running the proof; `api-first-workflow`, call the real API before building the UI) and two token-saving libraries (caveman and ponytail). `api-first-workflow` is original; the rest are vendored (MIT, caveman Apache-2.0) and pinned in its `vendor.json`. Install it on its own or with `all`.
 
 | Category | Skills |
 |---|---|
 | Review | `code-review-and-quality`, `code-simplification` (from addyosmani/agent-skills, MIT) |
 | Process | `verification-before-completion` (from obra/superpowers, MIT), `api-first-workflow` (call the real API from every actor, bug register, workflow tree) |
+| Tokens | `caveman`, `ultracave`, `megacave` (terse replies, from JuliusBrussee/caveman, Apache-2.0), `ponytail` (less code, from DietrichGebert/ponytail, MIT) |
+
+```bash
+npx -y github:Mohamed-Khalil67/BoomAI engineering
+```
+
+To save tokens: say "caveman mode" (or `/caveman`) for short replies, "stop caveman" to end it. `ponytail` applies to coding tasks on its own; "stop ponytail" ends it. BoomAI copies only these skill files. The upstream hooks, proxy and CLI (which sends telemetry unless turned off) are not installed, so nothing is always on and no savings figure from upstream is implied.
 
 ### embedded (STM32 / C)
 
@@ -118,7 +125,7 @@ MCP (`--mcp`): Context7.
 npx -y github:Mohamed-Khalil67/BoomAI shopify
 ```
 
-Third-party skills (both packs) are copied at a reviewed commit and listed with their licence in [`packs/frontend/vendor.json`](packs/frontend/vendor.json) and [`packs/backend/vendor.json`](packs/backend/vendor.json). `security-review` is CC BY-SA 4.0; the others are MIT. Updating one means bumping the pinned commit in the repo; projects get it by re-running the installer.
+Third-party skills (both packs) are copied at a reviewed commit and listed with their licence in [`packs/frontend/vendor.json`](packs/frontend/vendor.json) and [`packs/backend/vendor.json`](packs/backend/vendor.json). `security-review` is CC BY-SA 4.0, the caveman skills are Apache-2.0; the others are MIT. Updating one means bumping the pinned commit in the repo; projects get it by re-running the installer.
 
 ## Rule that comes first: preflight
 
