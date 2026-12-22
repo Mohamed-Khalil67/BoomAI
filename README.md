@@ -75,7 +75,7 @@ MCP (`--mcp`): Figma, Chrome DevTools, Context7, and the Angular CLI server in A
 
 ### engineering (any stack)
 
-`packs/engineering` holds stack-independent skills used with any other pack: two review skills (`code-review-and-quality`, `code-simplification`), two process skills (`verification-before-completion`, never claim done without running the proof; `api-first-workflow`, call the real API before building the UI) and two token-saving libraries (caveman and ponytail). `api-first-workflow` is original; the rest are vendored (MIT, caveman Apache-2.0) and pinned in its `vendor.json`. Install it on its own or with `all`.
+`packs/engineering` holds stack-independent skills used with any other pack: two review skills (`code-review-and-quality`, `code-simplification`), two process skills (`verification-before-completion`, never claim done without running the proof; `api-first-workflow`, call the real API before building the UI) and two token-saving libraries (caveman and ponytail). `api-first-workflow` is original; the rest are vendored (MIT; caveman is Apache-2.0) and pinned in its `vendor.json`. Install it on its own or with `all`.
 
 | Category | Skills |
 |---|---|
@@ -114,7 +114,7 @@ MCP (`--mcp`): Context7.
 npx -y github:Mohamed-Khalil67/BoomAI shopify
 ```
 
-Third-party skills (both packs) are copied at a reviewed commit and listed with their licence in [`packs/frontend/vendor.json`](packs/frontend/vendor.json) and [`packs/backend/vendor.json`](packs/backend/vendor.json). `security-review` is CC BY-SA 4.0, the caveman skills are Apache-2.0; the others are MIT. Updating one means bumping the pinned commit in the repo; projects get it by re-running the installer.
+Third-party skills (both packs) are copied at a reviewed commit and listed with their licence in [`packs/frontend/vendor.json`](packs/frontend/vendor.json) and [`packs/backend/vendor.json`](packs/backend/vendor.json). `security-review` is CC BY-SA 4.0, the caveman skills and `lean-ctx` are Apache-2.0; the others are MIT. Updating one means bumping the pinned commit in the repo; projects get it by re-running the installer.
 
 ## Rule that comes first: preflight
 
@@ -171,7 +171,7 @@ BoomAI/
     │   ├── mcp.json        #   MCP servers added with --mcp (onlyWith limits by dependency)
     │   └── vendor.json     #   third-party skills: repo, path, pinned commit, licence, local changes
     ├── backend/            # NestJS pack, same shape: nestjs, api, database, security, testing
-    ├── engineering/        # stack-independent pack (no docs, no mcp): review, context, process
+    ├── engineering/        # stack-independent pack (no docs, no mcp): review, context, process, tokens
     └── shopify/            # Shopify pack (docs/agents/shopify.md, no mcp, no vendor.json)
 ```
 
