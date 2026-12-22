@@ -42,6 +42,7 @@ Every skill is `packs/<pack>/skills/<category>/<name>/SKILL.md`. Each category f
   - Review ([index](packs/engineering/skills/review/AGENTS.md)): [code-review-and-quality](packs/engineering/skills/review/code-review-and-quality/SKILL.md), [code-simplification](packs/engineering/skills/review/code-simplification/SKILL.md)
   - Context ([index](packs/engineering/skills/context/AGENTS.md)): [lean-ctx](packs/engineering/skills/context/lean-ctx/SKILL.md)
   - Process ([index](packs/engineering/skills/process/AGENTS.md)): [verification-before-completion](packs/engineering/skills/process/verification-before-completion/SKILL.md), [api-first-workflow](packs/engineering/skills/process/api-first-workflow/SKILL.md)
+  - Tokens ([index](packs/engineering/skills/tokens/AGENTS.md)): [caveman](packs/engineering/skills/tokens/caveman/SKILL.md), [ultracave](packs/engineering/skills/tokens/ultracave/SKILL.md), [megacave](packs/engineering/skills/tokens/megacave/SKILL.md), [ponytail](packs/engineering/skills/tokens/ponytail/SKILL.md)
 
 ## Installer and checker
 [scripts/install.mjs](scripts/install.mjs) (the package `bin`) finds packs and skills by scanning folders, so a new skill or category needs no code change. [scripts/check.mjs](scripts/check.mjs) verifies every skill is well-formed and linked from all four indexes.

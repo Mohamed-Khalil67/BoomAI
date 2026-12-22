@@ -44,6 +44,56 @@
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
       "licence": "MIT",
       "localChanges": ["LICENSE copied from the repo root"]
+    },
+    {
+      "name": "caveman",
+      "into": "skills/tokens/caveman",
+      "repo": "https://github.com/JuliusBrussee/caveman",
+      "path": "skills/caveman",
+      "commit": "35c0b3066f039a5e49f07faec2585270da15e37f",
+      "licence": "Apache-2.0",
+      "localChanges": [
+        "SKILL.md only (README.md not copied)",
+        "LICENSE copied from the repo root",
+        "NOTICE.md added (copyright, trademark, pre-3.0.0 MIT text)"
+      ]
+    },
+    {
+      "name": "ultracave",
+      "into": "skills/tokens/ultracave",
+      "repo": "https://github.com/JuliusBrussee/caveman",
+      "path": "skills/ultracave",
+      "commit": "35c0b3066f039a5e49f07faec2585270da15e37f",
+      "licence": "Apache-2.0",
+      "localChanges": [
+        "SKILL.md only (README.md not copied)",
+        "LICENSE copied from the repo root",
+        "NOTICE.md added (copyright, trademark, pre-3.0.0 MIT text)"
+      ]
+    },
+    {
+      "name": "megacave",
+      "into": "skills/tokens/megacave",
+      "repo": "https://github.com/JuliusBrussee/caveman",
+      "path": "skills/megacave",
+      "commit": "35c0b3066f039a5e49f07faec2585270da15e37f",
+      "licence": "Apache-2.0",
+      "localChanges": [
+        "SKILL.md only (README.md not copied)",
+        "LICENSE copied from the repo root",
+        "NOTICE.md added (copyright, trademark, pre-3.0.0 MIT text)"
+      ]
+    },
+    {
+      "name": "ponytail",
+      "into": "skills/tokens/ponytail",
+      "repo": "https://github.com/DietrichGebert/ponytail",
+      "path": "skills/ponytail",
+      "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
+      "licence": "MIT",
+      "localChanges": [
+        "LICENSE copied from the repo root"
+      ]
     }
   ]
 }
