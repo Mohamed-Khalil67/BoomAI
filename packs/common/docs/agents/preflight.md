@@ -7,3 +7,5 @@ Do this FIRST, before using any skill, in every pack. Once per task, not per fil
 3. Look for other MCP servers or tools that exist for the same technology (search the MCP registry or the vendor docs). Suggest one to the user; do not install it without asking.
 4. If the skill or MCP is out of date, do not use it silently. Write one line `needs update: <name>, <what is old>, <what is current>` in your reply (and in the task notes if there are any), then continue only with what is still valid, saying so.
 5. Do not claim a tool is current or connected unless you checked it in this session.
+
+Before editing code, follow the [shared coding and delivery rules](delivery.md). Define acceptance criteria and assess which users and components could be affected.
