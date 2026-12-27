@@ -3,7 +3,7 @@
 
 Before editing, define success and estimate impact. Revisit both when reviewing the diff.
 
-1. **Read for context.** Inspect the affected code, callers, tests and relevant project rules. Preserve existing edits. Use names and types to explain behavior. Reserve comments for surprising constraints or decisions. Keep each rule in one place, preferably an automated check.
+1. **Read for context.** Inspect the affected code, callers, tests and relevant project rules. Preserve existing edits. Write self-explanatory code with descriptive names, clear types and simple control flow. **Keep comments to a minimum.** Add a comment only when necessary to explain a decision or constraint the code cannot express clearly. Never restate obvious behavior or add boilerplate comments to every function, class or variable. Keep each rule in one place, preferably an automated check.
 2. **Test the acceptance criteria.** Derive expected results independently of the implementation. Exercise user journeys end to end, integrations at real boundaries and isolated logic with focused unit tests. Check that assertions catch incorrect behavior. Reproduce defects before fixing them when practical.
 3. **Estimate impact.** Identify affected users and consumers. Check isolated changes locally, test interactions across components and seek human review for critical changes to shared state, data or configuration. Increase coverage if the diff reaches further than expected.
 4. **Hand off complex work in small steps.** Separate planning, test design, implementation and verification. Pass along the goal, scope, criteria, relevant files, results and open questions. Return concrete failures for correction and rerun affected checks.
