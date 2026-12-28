@@ -14,6 +14,9 @@ Before editing, define success and estimate impact. Revisit both when reviewing 
 ## Before delivery
 
 - Run the project's real typecheck, lint and test commands (from `package.json`) for what you changed. Do not claim a check passed unless you ran it.
+- Try every UI change on screen against the real backend. A mocked or faked response, a type check or a build is not that proof. List what you did not try.
+- Show only what the data source returns. Never derive a date, status or message it did not send and present it as fact; rename or remove the field and record what the backend must add.
+- Before a commit or push, have the diff reviewed independently, fix what is confirmed and rebuild the exact files being committed. Leave untried work out of the commit and say so.
 - Never commit or push unless explicitly asked.
 - Ask before adding a dependency, connecting an MCP server, installing third-party skills, or doing a large refactor.
 - Summarise what changed, what you ran, and any follow-up work.
