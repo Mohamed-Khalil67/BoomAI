@@ -17,6 +17,7 @@ description: Writes and fixes CSS/SCSS for layout, responsive design, spacing, t
 - Logical properties (`margin-inline`, `padding-block`, `inset`) so RTL works without rewrites.
 - Theming: custom properties on `:root`, overridden under a theme selector or `@media (prefers-color-scheme: dark)`. Use `color-scheme` and `light-dark()` where the browser support target allows.
 - Modern selectors where support allows: `:has()`, `:is()`, `:where()`, native nesting, `@layer` for controlling cascade order. Check the project's browser support target before using anything newer.
+- Also available: `subgrid` for aligned nested grids, `@property` for typed tokens, `text-wrap: balance | pretty`, `content-visibility: auto` for offscreen content. Keep nesting to about three levels.
 - Avoid `!important`, fixed pixel heights on text containers and overly specific selectors. Fix cascade problems with `@layer` or lower specificity, not with more specificity.
 - Do not use `z-index` without checking the stacking context; define z-index values as tokens.
 

@@ -12,7 +12,7 @@ description: Adds and fixes UI animations and micro-interactions using CSS trans
 4. View Transitions API (`document.startViewTransition`, `view-transition-name`, cross-document `@view-transition`) for route or layout changes, where the browser support target allows.
 5. An animation library only if the project already uses one. If it does not, ask before adding a dependency. For complex sequencing see the `advanced-animations` skill.
 
-Check the project's existing animation approach and its framework's built-in support (Angular `animate.enter`/`animate.leave` or `@angular/animations`) before writing raw code.
+Check the project's existing animation approach and its framework's built-in support before writing raw code. In Angular 20.2+ use `animate.enter`/`animate.leave` (`@angular/animations` is deprecated there; do not use it in new code); on older versions follow what the project uses. For routes, `withViewTransitions()` where the version has it.
 
 ## 2. Rules
 - Animate `transform` and `opacity` only. Avoid animating `width`, `height`, `top`, `left`, `margin` or `box-shadow` (they trigger layout or paint); use `transform: scale()`, `translate()` or a grid-rows trick (`grid-template-rows: 0fr` to `1fr`) for expanding sections.
@@ -24,6 +24,7 @@ Check the project's existing animation approach and its framework's built-in sup
   }
   ```
   Prefer removing movement and keeping opacity or color changes.
+- Entry animations on `display`, popover and dialog elements: `@starting-style` with `transition-behavior: allow-discrete`.
 - Do not use `will-change` permanently; apply it only for the duration of the animation.
 - Animations must not block interaction or hide content from screen readers. Do not convey information by motion alone.
 - Stagger lists with a CSS variable index (`--i`) instead of per-item JavaScript.

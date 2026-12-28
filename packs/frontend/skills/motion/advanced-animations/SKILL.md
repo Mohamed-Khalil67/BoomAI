@@ -21,6 +21,8 @@ For simple hover, fade and slide effects use `web-animations` instead.
 - If the project's animation library publishes its own agent skill or docs (Motion does, via `npx motion-ai`), read those before coding.
 - Clean up in framework lifecycles: cancel animations, observers and RAF loops on destroy (Angular `DestroyRef`).
 - Run animation code outside Angular's zone (`NgZone.runOutsideAngular`) when the project is zone-based, to avoid change-detection on every frame.
+- GSAP: create inside `gsap.context()` and `revert()` on destroy. Check its current licence terms before shipping commercial code.
+- Wrap CSS scroll timelines in `@supports (animation-timeline: scroll())`. A scroll-triggered timed animation is not a scroll-driven one: use `IntersectionObserver`.
 
 ## 3. Rules
 - Same baseline as `web-animations`: animate `transform` and `opacity`, handle `prefers-reduced-motion` (disable parallax, pinning and autoplay; keep content readable and reachable).

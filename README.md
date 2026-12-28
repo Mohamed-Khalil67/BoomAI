@@ -1,6 +1,6 @@
 # BoomAI
 
-Agent skills, house rules and MCP servers for **frontend (Angular)**, **backend (NestJS)**, **Shopify** and stack-independent **engineering** work. One `npx` command copies the pack you choose into a project, where Claude Code, Codex, Cursor, Gemini CLI, Copilot and other tools pick it up.
+Agent skills, house rules and MCP servers for **frontend (Angular)**, **backend (NestJS)** and **Shopify** work. One `npx` command copies the pack you choose into a project, where Claude Code, Codex, Cursor, Gemini CLI, Copilot and other tools pick it up.
 
 ## Install
 
@@ -12,7 +12,7 @@ npx -y github:Mohamed-Khalil67/BoomAI
 
 With no pack named, it asks four questions, each with a default you accept with Enter:
 
-1. **Which pack?** `frontend` (Angular), `backend` (NestJS), `shopify`, `engineering` or `all`. The default is guessed from `package.json`: Angular gives `frontend`, NestJS gives `backend`, both give `all`.
+1. **Which pack?** `frontend` (Angular), `backend` (NestJS), `shopify` or `all`. The default is guessed from `package.json`: Angular gives `frontend`, NestJS gives `backend`, both give `all`.
 2. **Which tools?** Any tool (`.agents/skills/` and `.claude/skills/`), Claude Code only, or other tools only.
 3. **MCP servers?** Add the pack's servers to `.mcp.json`.
 4. **GEMINI.md?** For Gemini CLI.
@@ -62,33 +62,14 @@ your-project/
 
 | Category | Skills |
 |---|---|
-| Angular | `angular-developer` and `angular-new-app` (official, from the Angular team), `angular-patterns`, `ui-states`, `angular-component-standards`, `angular-feature-architecture`, `angular-signals`, `angular-zoneless-control-flow`, `angular-rxjs`, `angular-ssr-hydration`, `angular-testing`, `angular-animations` |
-| TypeScript | `typescript-safety`, `typescript-strict` |
-| Styling | `css-styling`, `modern-css` |
-| Motion | `web-animations`, `advanced-animations`, `css-animations`, `view-transitions-scroll-driven`, `web-animations-gsap-motion` |
-| Design systems | `design-systems` |
-| Design to code | `replicate-website` |
-| Quality | `accessibility-review` (WCAG AA), `performance-audit` (bundle, Core Web Vitals); both read-only reviews. Also `semantic-html-a11y` and `core-web-vitals` (how to build it right) |
+| Angular | `angular-developer` (official, from the Angular team), `angular-patterns`, `ui-states`, `angular-component-standards`, `angular-feature-architecture` |
+| TypeScript | `typescript-safety` |
+| Styling | `css-styling` |
+| Motion | `web-animations`, `advanced-animations` |
+| Quality | `accessibility-review` (WCAG AA), `performance-audit` (bundle, Core Web Vitals); both read-only reviews |
 | Habits | `my-coding-habits` |
 
 MCP (`--mcp`): Figma, Chrome DevTools, Context7, and the Angular CLI server in Angular projects.
-
-### engineering (any stack)
-
-`packs/engineering` holds stack-independent skills used with any other pack: two review skills (`code-review-and-quality`, `code-simplification`), two process skills (`verification-before-completion`, never claim done without running the proof; `api-first-workflow`, call the real API before building the UI) and two token-saving libraries (caveman and ponytail). `api-first-workflow` is original; the rest are vendored (MIT; caveman is Apache-2.0) and pinned in its `vendor.json`. Install it on its own or with `all`.
-
-| Category | Skills |
-|---|---|
-| Review | `code-review-and-quality`, `code-simplification` (from addyosmani/agent-skills, MIT) |
-| Context | `lean-ctx` (use the LeanCTX `ctx_*` tools; from yvgude/lean-ctx, Apache-2.0; the binary is installed separately) |
-| Process | `verification-before-completion` (from obra/superpowers, MIT), `api-first-workflow` (call the real API from every actor, bug register, workflow tree) |
-| Tokens | `caveman`, `ultracave`, `megacave` (terse replies, from JuliusBrussee/caveman, Apache-2.0), `ponytail` (less code, from DietrichGebert/ponytail, MIT) |
-
-```bash
-npx -y github:Mohamed-Khalil67/BoomAI engineering
-```
-
-To save tokens: say "caveman mode" (or `/caveman`) for short replies, "stop caveman" to end it. `ponytail` applies to coding tasks on its own; "stop ponytail" ends it. BoomAI copies only these skill files. The upstream hooks, proxy and CLI (which sends telemetry unless turned off) are not installed, so nothing is always on and no savings figure from upstream is implied.
 
 ### backend (NestJS)
 
@@ -114,7 +95,7 @@ MCP (`--mcp`): Context7.
 npx -y github:Mohamed-Khalil67/BoomAI shopify
 ```
 
-Third-party skills (both packs) are copied at a reviewed commit and listed with their licence in [`packs/frontend/vendor.json`](packs/frontend/vendor.json) and [`packs/backend/vendor.json`](packs/backend/vendor.json). `security-review` is CC BY-SA 4.0, the caveman skills and `lean-ctx` are Apache-2.0; the others are MIT. Updating one means bumping the pinned commit in the repo; projects get it by re-running the installer.
+Third-party skills (frontend and backend) are copied at a reviewed commit and listed with their licence in [`packs/frontend/vendor.json`](packs/frontend/vendor.json) and [`packs/backend/vendor.json`](packs/backend/vendor.json). `security-review` is CC BY-SA 4.0, the others are MIT. Updating one means bumping the pinned commit in the repo; projects get it by re-running the installer.
 
 ## Rule that comes first: preflight
 
@@ -164,14 +145,13 @@ BoomAI/
     │   ├── docs/agents/    #   topic rules: angular.md, accessibility.md
     │   ├── skills/
     │   │   ├── AGENTS.md   #   map of this pack's categories
-    │   │   └── <category>/ #   angular, typescript, styling, motion, design-to-code, quality, design-systems, habits
+    │   │   └── <category>/ #   angular, typescript, styling, motion, quality, habits
     │   │       ├── AGENTS.md          # index of the skills in the category
     │   │       └── <skill>/SKILL.md   # one skill per folder (+ optional references/)
     │   ├── hooks/          #   Claude Code hook copied to .claude/hooks/ and merged into .claude/settings.json
     │   ├── mcp.json        #   MCP servers added with --mcp (onlyWith limits by dependency)
     │   └── vendor.json     #   third-party skills: repo, path, pinned commit, licence, local changes
     ├── backend/            # NestJS pack, same shape: nestjs, api, database, security, testing
-    ├── engineering/        # stack-independent pack (no docs, no mcp): review, context, process, tokens
     └── shopify/            # Shopify pack (docs/agents/shopify.md, no mcp, no vendor.json)
 ```
 

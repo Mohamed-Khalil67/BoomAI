@@ -12,6 +12,8 @@ description: Keeps Angular TypeScript type-safe - strict compiler settings and s
 - Model states with discriminated unions (`{ status: 'loading' } | { status: 'ok'; data: T } | ...`) instead of several optional fields. Make `switch` statements exhaustive with a `never` check.
 - Export explicit types for public contracts (component inputs and outputs, service methods, store state). Let inference work for locals.
 - Do not use `@ts-ignore`; use `@ts-expect-error` with a reason only as a last resort.
+- Use `satisfies` to check without widening. Separate API DTO types from domain models when they differ. Prefer `readonly` state.
+- `noUncheckedIndexedAccess`, `noImplicitOverride` and `exactOptionalPropertyTypes` are worth proposing, never forcing onto an existing project.
 
 ## Angular specifics
 - Use typed signal APIs where the project's Angular version has them: `input.required<T>()`, `output<T>()`, `model<T>()`, `viewChild<T>()`.

@@ -1,6 +1,6 @@
 ---
 name: angular-patterns
-description: Angular patterns and gotchas - async state as a discriminated union (AsyncState instead of loading/error boolean flags), @let type narrowing in templates, declarative RxJS streams for search and streaming, signals with ngModel and form inputs, and fixing ng serve port collisions or orphaned Node processes on Windows. Use when the user says loading and error state, isLoading flag, AsyncState, @let, search as you type, ngModel with signals not working, two-way binding, port 4200 already in use, or ng serve won't start.
+description: Angular patterns and gotchas - async state as a discriminated union (AsyncState instead of loading/error boolean flags), @let type narrowing in templates, declarative RxJS streams for search and streaming, signals with ngModel and form inputs, RxJS operator choice and cleanup, zoneless and SSR traps, testing rules, and fixing ng serve port collisions or orphaned Node processes on Windows. Use when composing observables, choosing switchMap or concatMap, debugging a view that does not update, fixing a hydration mismatch, writing Angular tests, or when the user says loading and error state, isLoading flag, AsyncState, @let, search as you type, ngModel with signals not working, two-way binding, port 4200 already in use, or ng serve won't start.
 ---
 
 # Angular patterns and gotchas
@@ -42,6 +42,21 @@ Binding inputs to signals has a few traps; the three safe patterns and the exact
 
 ## 5. Dev server problems on Windows
 `ng serve` fails or serves a stale app because an orphaned Node process still holds the port. Diagnose and clear it with the commands in `references/dev-server-windows.md`; confirm the process before killing it and never kill by name.
+
+## 6. RxJS
+- Flattening: `switchMap` replaces the previous request (search, route params), `concatMap` keeps order, `mergeMap` runs concurrently, `exhaustMap` ignores new triggers while busy (submit buttons).
+- Prefer declarative pipes with `async` or `toSignal()` over manual `subscribe()`; when you must subscribe, use `takeUntilDestroyed()`. No nested subscribes.
+- Share expensive streams with `shareReplay({ bufferSize: 1, refCount: true })`. Debounce user input before HTTP.
+- Do not expose Subjects publicly. Never swallow errors silently.
+
+## 7. Zoneless and SSR
+- Zoneless views update only from signals, `markForCheck`, the async pipe and template events, so a plain mutable field read in a template must be a signal.
+- Give `@for` a stable `track` (not `$index` for reorderable data).
+- Under SSR, never touch `window`, `document` or `localStorage` directly in shared code, avoid random or time-based output during render, and never put secrets in transferred state.
+
+## 8. Tests
+- Keep the project's test runner. Test behaviour through the DOM and public inputs and outputs, and mock only external boundaries (HTTP, storage, time).
+- With `HttpTestingController`, verify no requests are left outstanding.
 
 ## Verify
 1. Read the project's commands from `package.json` (`ng build`, lint, tests). Do not invent any.

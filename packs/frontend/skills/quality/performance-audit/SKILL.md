@@ -22,5 +22,7 @@ The files, route or page in question, the production build command, and the budg
 - With Chrome DevTools connected: a Lighthouse audit and a performance trace of the page; note LCP, CLS, INP and long tasks.
 - Say clearly which measurements you could not take.
 
+Targets at p75: LCP <= 2.5s, INP <= 200ms, CLS <= 0.1. Never lazy-load the LCP image.
+
 ## 4. Report
 Findings by estimated impact (**High / Medium / Low**), each with evidence (a number or a file and line), the cause, and a one-line recommendation. End with what you measured and what you could not.

@@ -11,10 +11,12 @@ Only use an API the project's Angular version supports. If a rule needs a newer 
 - No `ngClass` or `ngStyle`; use `class` and `style` bindings.
 - Do not import `CommonModule`; import only the directives and pipes the template uses.
 - Small, single-responsibility components. One folder per component with external `.ts`, `.html` and `.scss` (no inline template or styles), paths relative to the component file; see the angular-component-standards skill.
+- Compose with content projection rather than many boolean flags.
 - `NgOptimizedImage` for static images (not for inline base64).
 
 ## State and services
 - Signals for local state. Update with `set` / `update`, never `mutate`. Keep transformations pure.
+- `effect()` only syncs with non-reactive things (DOM, storage, logging); never use it to set other signals.
 - Services have one responsibility, are `providedIn: 'root'` singletons, and use `inject()` instead of constructor injection. Prefer the `@Service` decorator on v22+.
 - Lazy-load feature routes.
 
