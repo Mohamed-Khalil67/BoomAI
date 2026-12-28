@@ -3,3 +3,6 @@ node_modules/
 *.log
 .env
 .env.*
+
+# Local working notes: new files under docs/ stay out (the two tracked ones stay)
+/docs/
